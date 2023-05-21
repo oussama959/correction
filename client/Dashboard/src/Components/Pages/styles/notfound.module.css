@@ -1,0 +1,8 @@
+.itemlink:hover {
+  color: rgb(0, 140, 255);
+  background-color: rgb(250, 250, 250);
+}
+
+.itemlink {
+  cursor: pointer;
+}

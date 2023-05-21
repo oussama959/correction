@@ -1,0 +1,17 @@
+.header {
+  margin: 0 auto;
+}
+
+.buttonmargin {
+  margin-right: 10px !important;
+}
+
+.formgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.submitform {
+  margin: 20px 0px;
+}

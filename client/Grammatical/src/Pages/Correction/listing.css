@@ -1,0 +1,170 @@
+@charset "UTF-8";
+:root {
+  --PrimaryColor: hsl(275, 100%, 25%);
+  --HoverColor: #d1b2f4;
+  --paleGreen: hsl(240, 67%, 94%);
+  --whiteColor: hsl(0, 0%, 100%);
+  --blackColor: hsl(0, 0%, 18%);
+  --textColor: hsl(240, 1%, 48%);
+  --bgColor: hsl(220, 10%, 94%);
+  --greyText: rgb(190, 190, 190);
+  --inputColor: hsl(330, 12%, 97%);
+  /*Font ang Typography*/
+  --biggestFontSize: 2.5rem;
+  --h1FontSize: 1.5rem;
+  --h2FontSize: 1.25rem;
+  --h3FontSize: 1rem;
+  --normalfontSize: .938rem;
+  --smallFontSize: .813rem;
+  --smallestFontSize: .75rem;
+}
+
+.listingSection {
+  flex-basis: 70%;
+}
+
+header {
+  margin-top: 7px;
+  width: 100%;
+  padding: 30px;
+  text-align: center;
+  border-radius: 15px;
+  background: radial-gradient(circle, #f5f5f5 0%, hsl(240, 67%, 94%) 25%, hsl(240, 67%, 94%) 50%, hsl(240, 67%, 94%) 75%, #f5f5f5 100%);
+  background-size: 600% 600%; /* taille initiale du dégradé */
+  animation: bg-animation 30s linear infinite;
+  height: 350px;
+}
+
+@keyframes bg-animation {
+  0% {
+    background-position: 0% 50%; /* position initiale du dégradé */
+  }
+  100% {
+    background-position: 100% 50%; /* position finale du dégradé */
+  }
+}
+h2 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+/* Textarea */
+.textarea {
+  width: 100%;
+  height: 250px;
+  padding: 25px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+  position: relative; /* add this property for positioning child elements */
+}
+
+
+
+/* Correction button */
+.button-correction {
+  background-color: var(--PrimaryColor);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 15px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
+  position: relative; /*add this property for positioning the button */
+  left: 5%; /* center the button horizontally */
+  transform: translateX(-50%); /* adjust the button's position */
+  bottom: 70px; /* set the distance from the bottom */
+}
+
+.button-correction:hover {
+  background-color: hsl(240, 67%, 94%);
+  color: #000;
+}
+
+.button-correction:active {
+  background-color: var(--PrimaryColor);
+  color: #fff;
+}
+
+/* Copy button */
+.button-copy {
+  margin-top: 30px;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 20px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+  position: relative; /* add this property for positioning the button */
+  top: -330px; /* set the distance from the top */
+  right: -430px; /* set the distance from the right */
+  background: var(--whiteColor);
+  color: var(--textColor);
+  z-index: 100;
+}
+
+.button-copy:hover {
+  color: var(--PrimaryColor);
+  border: #000;
+}
+
+.button-delete {
+  margin-top: 30px;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 20px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+  position: relative; /* add this property for positioning the button */
+  top: -330px; /* set the distance from the top */
+  right: -430px; /* set the distance from the right */
+  background: var(--whiteColor);
+  color: var(--textColor);
+  z-index: 100;
+}
+
+.button-delete:hover {
+  color: var(--PrimaryColor);
+}
+
+/* counter container */
+.counter-container {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  margin-bottom: -100px;
+  margin-top: -110px;
+}
+
+#total-counter, #remaining-count {
+  font-weight: bold;
+}
+
+/* media queries */
+@media screen and (max-width: 600px) {
+  h2 {
+    font-size: 2rem;
+  }
+  p {
+    font-size: 1rem;
+  }
+  .textarea {
+    font-size: 1rem;
+  }
+  .button {
+    font-size: 1rem;
+    padding: 8px 16px;
+  }
+  .counter-container {
+    font-size: 1rem;
+  }
+} /*# sourceMappingURL=listing.css.map */
