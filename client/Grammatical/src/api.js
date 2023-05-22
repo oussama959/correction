@@ -81,3 +81,19 @@ export const getOrthographe = async (formData) => {
       throw new Error("Failed to get orthographe");
     });
 };
+
+export const correct = async (text) => {
+  return axios
+    .post("https://detectapi.herokuapp.com/detect", { text })
+    .then((response) => {
+      if (response.status === 200) {
+        return response.data;
+      } else {
+        throw new Error("Failed to get correction");
+      }
+    })
+    .catch((error) => {
+      console.error(error);
+      throw new Error("Failed to get correction");
+    });
+};

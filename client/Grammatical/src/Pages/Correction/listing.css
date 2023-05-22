@@ -14,9 +14,9 @@
   --h1FontSize: 1.5rem;
   --h2FontSize: 1.25rem;
   --h3FontSize: 1rem;
-  --normalfontSize: .938rem;
-  --smallFontSize: .813rem;
-  --smallestFontSize: .75rem;
+  --normalfontSize: 0.938rem;
+  --smallFontSize: 0.813rem;
+  --smallestFontSize: 0.75rem;
 }
 
 .listingSection {
@@ -27,12 +27,19 @@ header {
   margin-top: 7px;
   width: 100%;
   padding: 30px;
-  text-align: center;
+  /* text-align: center; */
   border-radius: 15px;
-  background: radial-gradient(circle, #f5f5f5 0%, hsl(240, 67%, 94%) 25%, hsl(240, 67%, 94%) 50%, hsl(240, 67%, 94%) 75%, #f5f5f5 100%);
+  background: radial-gradient(
+    circle,
+    #f5f5f5 0%,
+    hsl(240, 67%, 94%) 25%,
+    hsl(240, 67%, 94%) 50%,
+    hsl(240, 67%, 94%) 75%,
+    #f5f5f5 100%
+  );
   background-size: 600% 600%; /* taille initiale du dégradé */
   animation: bg-animation 30s linear infinite;
-  height: 350px;
+  min-height: 350px;
 }
 
 @keyframes bg-animation {
@@ -53,8 +60,10 @@ p {
   margin-bottom: 20px;
 }
 
-/* Textarea */
+/* Textarea div*/
 .textarea {
+  text-align: left;
+  background: #fff;
   width: 100%;
   height: 250px;
   padding: 25px;
@@ -66,7 +75,18 @@ p {
   position: relative; /* add this property for positioning child elements */
 }
 
+.textarea-wrapper {
+  position: relative;
+  text-align: center;
+}
 
+.top-right-buttons {
+  display: flex;
+  gap: 12px;
+  position: absolute;
+  right: 12px;
+  top: 12px;
+}
 
 /* Correction button */
 .button-correction {
@@ -81,7 +101,7 @@ p {
   position: relative; /*add this property for positioning the button */
   left: 5%; /* center the button horizontally */
   transform: translateX(-50%); /* adjust the button's position */
-  bottom: 70px; /* set the distance from the bottom */
+  bottom: 80px; /* set the distance from the bottom */
 }
 
 .button-correction:hover {
@@ -95,57 +115,30 @@ p {
 }
 
 /* Copy button */
-.button-copy {
-  margin-top: 30px;
-  border: none;
-  border-radius: 20px;
-  padding: 10px 20px;
-  font-size: 1.2rem;
-  cursor: pointer;
-  transition: background-color 0.2s ease-in-out;
-  position: relative; /* add this property for positioning the button */
-  top: -330px; /* set the distance from the top */
-  right: -430px; /* set the distance from the right */
-  background: var(--whiteColor);
-  color: var(--textColor);
-  z-index: 100;
-}
-
-.button-copy:hover {
-  color: var(--PrimaryColor);
-  border: #000;
-}
-
+.button-copy,
 .button-delete {
-  margin-top: 30px;
   border: none;
   border-radius: 20px;
-  padding: 10px 20px;
+  padding: 10px;
   font-size: 1.2rem;
   cursor: pointer;
-  transition: background-color 0.2s ease-in-out;
   position: relative; /* add this property for positioning the button */
-  top: -330px; /* set the distance from the top */
-  right: -430px; /* set the distance from the right */
-  background: var(--whiteColor);
-  color: var(--textColor);
-  z-index: 100;
-}
-
-.button-delete:hover {
-  color: var(--PrimaryColor);
+  background: var(--PrimaryColor);
+  color: var(--whiteColor);
 }
 
 /* counter container */
 .counter-container {
+  position: absolute;
+  bottom: 6px;
   display: flex;
+  width: 100%;
   justify-content: space-between;
   font-size: 1.2rem;
-  margin-bottom: -100px;
-  margin-top: -110px;
 }
 
-#total-counter, #remaining-count {
+#total-counter,
+#remaining-count {
   font-weight: bold;
 }
 
@@ -168,3 +161,34 @@ p {
     font-size: 1rem;
   }
 } /*# sourceMappingURL=listing.css.map */
+
+/* Misspelled Word style  */
+
+.textarea span {
+  font-weight: 500;
+  text-decoration-color: red;
+  text-decoration-line: underline;
+  text-decoration-thickness: 3px;
+}
+/* Result box styles  */
+
+.Result label {
+  font-size: 1.2rem;
+  color: var(--text-color);
+  color: var(--black-color);
+  font-weight: bold;
+}
+
+.Result p,
+.Result div p {
+  margin-top: 30px;
+  background-color: #fff;
+  padding: 10px;
+  border-radius: 5px;
+  color: rgb(49, 47, 47);
+}
+
+.Result div p span {
+  font-weight: bold;
+  color: hsl(275, 100%, 25%);
+}

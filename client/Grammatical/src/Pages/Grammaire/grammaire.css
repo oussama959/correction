@@ -95,7 +95,7 @@
 /* Result box styles  */
 
 .Result p,
-.Resultdiv p {
+.Result div p {
   margin-top: 30px;
   background-color: #fff;
   padding: 10px;
