@@ -107,7 +107,18 @@ const Listing = ({ isHidden }) => {
           <div className="Result">
             <div>
               <label>Language :</label>
-              <p>{correction.language}</p>
+              <p>{correction.maxLanguage}</p>
+              <div className="flex gap-4 mb-4 ">
+                <span className="bg-white rounded-md p-4 w-full">
+                  English: {correction.language.en}%
+                </span>
+                <span className="bg-white rounded-md p-4 w-full">
+                  Francais: {correction.language.fr}%
+                </span>
+                <span className="bg-white rounded-md p-4 w-full">
+                  Arabic: {correction.language.ar}%
+                </span>
+              </div>
             </div>
             <div>
               <label>Form :</label>
