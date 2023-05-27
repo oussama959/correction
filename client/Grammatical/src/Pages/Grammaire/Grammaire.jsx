@@ -33,6 +33,13 @@ const Grammaire = () => {
     }
   };
 
+  const getContext = (example, context) => {
+    const listExample = example.split(" ");
+    return listExample.find((mot) =>
+      mot.toLowerCase().includes(context.toLowerCase())
+    );
+  };
+
   return (
     <div className="grammaire-container">
       <div>
@@ -65,7 +72,17 @@ const Grammaire = () => {
             </div>
             <div>
               <label>Exemple :</label>
-              <p>{grammaire.Example}</p>
+              <p
+                dangerouslySetInnerHTML={{
+                  __html: grammaire.Example.replace(
+                    getContext(grammaire.Example, grammaire.context),
+                    `<span>${getContext(
+                      grammaire.Example,
+                      grammaire.context
+                    )}</span>`
+                  ),
+                }}
+              ></p>
             </div>
           </div>
         )}

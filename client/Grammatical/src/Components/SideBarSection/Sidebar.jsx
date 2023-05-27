@@ -40,6 +40,8 @@ const Sidebar = () => {
   };
 
   const { t } = useTranslation();
+  const isRTL = t.language === "ar";
+  
 
   const handleOpenModal = () => {
     setShowModal(true);
@@ -78,7 +80,7 @@ const Sidebar = () => {
   };
 
   return (
-    <div className="sideBar grid">
+    <div className={`sideBar grid ${isRTL ? "rtl" : "ltr"}`}>
       <div className="logoDiv flex">
         <img src={LOGO} alt="Logo" />
         <h2>Grammatical.</h2>

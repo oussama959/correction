@@ -34,14 +34,14 @@ app.use("/api/vocabulaire", vocabulaireRoutes);
 app.use("/api/comment", commentRoutes);
 // app.use(errorHandler);
 
-// router.post("/register", authController.register);
-// router.post("/login", authController.login);
-// router.post("/forgot-password", authController.forgotPassword);
-// router.post("/reset-password", authController.resetPassword);
+ //router.post("/register", authController.register);
+ //router.post("/login", authController.login);
+ //router.post("/forgot-password", authController.forgotPassword);
+ //router.post("/reset-password", authController.resetPassword);
 
-// router.get("/admin", authController.isAdmin, (req, res) => {
-//   res.status(200).json({ message: "Page d'administration" });
-// });
+//router.get("/admin", authController.isAdmin, (req, res) => {
+  // res.status(200).json({ message: "Page d'administration" });
+//});
 
 //server start
 mongoose
@@ -52,7 +52,7 @@ mongoose
   .then(console.log("Database Connected 🚀"))
   .catch((err) => console.log(err));
 
-const PORT = process.env.PORT || 8000;
+const PORT = process.env.PORT || 4000;
 
 app.listen(
   PORT,

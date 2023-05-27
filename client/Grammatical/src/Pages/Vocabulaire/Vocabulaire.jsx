@@ -32,9 +32,9 @@ const Vocabulaire = () => {
     }
   };
 
-  const getContext = (example, context) => {
-    console.log(example);
-    const listExample = example.split(" ");
+  const getContext = (Examples, context) => {
+    console.log(Examples);
+    const listExample = Examples.split(" ");
     return listExample.find((mot) => mot.includes(context));
   };
 
