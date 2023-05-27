@@ -10,15 +10,16 @@ const Listing = ({ isHidden }) => {
   const { t } = useTranslation();
   const [totalCounter, setTotalCounter] = useState(0);
   const [remainingCount, setRemainingCount] = useState(1000);
-  const [text, setText] = useState(null);
+  const [text, setText] = useState("");
   const [formatedText, setFormatedText] = useState(null);
 
   const [correction, setCorrection] = useState(null);
+  const [isCopied, setIsCopied] = useState(false);
+  const [isDeleted, setIsDeleted] = useState(false);
 
   const textareaRef = useRef(null);
 
   const handleCorrection = () => {
-    // code pour corriger le texte ici
     setCorrection(null);
     if (text) {
       correct(text)
@@ -27,15 +28,15 @@ const Listing = ({ isHidden }) => {
             console.log(data);
             setCorrection(data);
             if (data.MisspelledWords.length > 0) {
-              let formatedText = text;
-              console.log(formatedText);
+              let formattedText = text;
+              console.log(formattedText);
               for (let i = 0; i < data.MisspelledWords.length; i++) {
-                formatedText = formatedText.replace(
+                formattedText = formattedText.replace(
                   data.MisspelledWords[i],
-                  `<span>${data.MisspelledWords[i]}</span>`
+                  <span>${data.MisspelledWords[i]}</span>
                 );
               }
-              setFormatedText(formatedText);
+              setFormatedText(formattedText);
             }
           }
         })
@@ -46,21 +47,29 @@ const Listing = ({ isHidden }) => {
   };
 
   const handleCopy = () => {
-    // code pour copier le texte ici
     navigator.clipboard.writeText(text);
+    setIsCopied(true);
     textareaRef.current.focus();
+    setTimeout(() => {
+      setIsCopied(false);
+    }, 2000);
   };
 
   const handleReset = () => {
-    setText(null);
+    setText("");
     setFormatedText("Type here...");
+    setIsDeleted(true);
     textareaRef.current.focus();
+    setTimeout(() => {
+      setIsDeleted(false);
+    }, 1500);
   };
 
   const handleTextareaChange = (event) => {
-    setText(event.target.innerText);
-    setTotalCounter(event.target.innerText.length);
-    setRemainingCount(1000 - event.target.innerText.length);
+    const content = event.target.value;
+    setText(content);
+    setTotalCounter(content.length);
+    setRemainingCount(1000 - content.length);
   };
 
   return (
@@ -69,16 +78,14 @@ const Listing = ({ isHidden }) => {
         <div>
           <div className="text-container">
             <div className="textarea-wrapper">
-              <div
-                contenteditable="true"
+              <textarea
                 ref={textareaRef}
                 id="textarea"
                 className="textarea"
-                onInput={handleTextareaChange}
-                dangerouslySetInnerHTML={{
-                  __html: formatedText ? formatedText : "Type Here..",
-                }}
-              ></div>
+                value={text}
+                onChange={handleTextareaChange}
+                placeholder={formatedText ? formatedText : "Type Here.."}
+              ></textarea>
               <button className="button-correction" onClick={handleCorrection}>
                 {t("Correction")}
               </button>
@@ -129,6 +136,10 @@ const Listing = ({ isHidden }) => {
               <p>{correction.corrected_text}</p>
             </div>
           </div>
+        )}
+        {isCopied && <div className="message message-success">Texte copié</div>}
+        {isDeleted && (
+          <div className="message message-error">Texte supprimé</div>
         )}
       </div>
     </header>

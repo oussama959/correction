@@ -1,5 +1,5 @@
 import React from "react";
-import logo from "../../assets/LOGOr.png";
+import logo from "../../assets/LOGO.png";
 import { Link, useNavigate } from "react-router-dom";
 
 function Login() {

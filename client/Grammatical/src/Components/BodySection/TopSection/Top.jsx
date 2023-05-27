@@ -14,6 +14,8 @@ import { useTranslation } from "react-i18next";
 
 const Top = () => {
   const { t, i18n } = useTranslation();
+  const isRTL = i18n.language === "ar";
+
   return (
     <div className="topSection">
       <div className="headerSection flex">
@@ -31,9 +33,10 @@ const Top = () => {
           <div className="userImage" onClick={() => i18n.changeLanguage("fr")}>
             <img src={france} alt="User" />
           </div>
-          <div className="userImage" onClick={() => i18n.changeLanguage("ar")}>
+          <div className={`userImage ${isRTL ? "rtl" : ""}`} onClick={() => i18n.changeLanguage("ar")}>
             <img src={saudiarabia} alt="User" />
           </div>
+
           <div className="userImage">
             <img
               src={uk}

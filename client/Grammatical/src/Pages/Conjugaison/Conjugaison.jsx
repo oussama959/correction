@@ -20,6 +20,7 @@ const Conjugaison = () => {
 
   const handleChange = (event) => {
     setFormData({ ...formData, [event.target.name]: event.target.value });
+    console.log(formData);
   };
 
   const handleSelectTense = (event) => {
@@ -77,6 +78,7 @@ const Conjugaison = () => {
           <select name="lang" onChange={handleChange}>
             <option value="fr">Français</option>
             <option value="en">Anglais</option>
+            <option value="ar">Arabe</option>
             {/* Ajoutez d'autres options de langues si nécessaire */}
           </select>
         </label>
@@ -121,12 +123,12 @@ const Conjugaison = () => {
               {conjugationTable.map((c, index) => (
                 <tr key={index}>
                   <td>{c.temps}</td>
-                  <td>{c.je}</td>
-                  <td>{c.tu}</td>
-                  <td>{c.il}</td>
-                  <td>{c.nous}</td>
-                  <td>{c.vous}</td>
-                  <td>{c.elle}</td>
+                  <td>{c.he}</td>
+                  <td>{c.it}</td>
+                  <td>{c.she}</td>
+                  <td>{c.we}</td>
+                  <td>{c.you_p}</td>
+                  <td>{c.you_s}</td>
                 </tr>
               ))}
             </tbody>

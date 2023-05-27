@@ -18,6 +18,11 @@
   --smallestFontSize: .75rem;
 }
 
+.rtl {
+  direction: rtl;
+}
+
+
 .sideBar {
   background: var(--whiteColor);
   box-shadow: 1px 0px 4px var(--greyText);

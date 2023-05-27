@@ -9,7 +9,16 @@ const conjugaisonArSchema = new mongoose.Schema({
   temps: {
     type: String,
     required: [true, "Please provide temps"],
-    enum: ["madhi", "modhara3", "amr"],
+    enum: [
+      "présent",
+      "futur simple",
+      "passé composé",
+      "imparfait",
+      "passé simple",
+      "plus-que-parfait",
+      "passé antérieur",
+      "futur antérieur",
+    ],
     trim: true,
   },
   ana: {

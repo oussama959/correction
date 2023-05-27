@@ -23,6 +23,27 @@
   flex-basis: 70%;
 }
 
+.message {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  color: #ffffff;
+  font-weight: bold;
+  border-radius: 40px;
+  z-index: 9999;
+}
+
+.message-success {
+  background-color: #52c41a;
+}
+
+.message-error {
+  background-color: #ff4d4f;
+}
+
+
 header {
   margin-top: 7px;
   width: 100%;
@@ -157,9 +178,34 @@ p {
     font-size: 1rem;
     padding: 8px 16px;
   }
+
+  .button-correction {
+    left: 35%; /* center the button horizontally */
+    bottom: 70px; /* set the distance from the bottom */
+  }
   .counter-container {
     font-size: 1rem;
   }
+
+.button-copy,
+.button-delete {
+  border: none;
+  border-radius: 20px;
+  padding: 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  position: relative; /* add this property for positioning the button */
+  background: var(--whiteColor);
+  color: var(--PrimaryColor);
+  bottom: 25px;
+}
+
+/* counter container */
+.counter-container {
+  bottom: -10px;
+ 
+}
+
 } /*# sourceMappingURL=listing.css.map */
 
 /* Misspelled Word style  */

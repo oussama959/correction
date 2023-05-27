@@ -1,5 +1,4 @@
 import React from "react";
-import styles from "../styles/Categories.module.css";
 import Listdemo from "../Listdemo";
 
 function Notfound({
@@ -12,9 +11,7 @@ function Notfound({
 }) {
   return (
     <div>
-      <h1 className={styles.header}>Not found</h1>
-      <hr />
-
+      <h1>Not found</h1>
       <Listdemo
         handleConjugaisonToggle={handleConjugaisonToggle}
         handleGrammaireToggle={handleGrammaireToggle}

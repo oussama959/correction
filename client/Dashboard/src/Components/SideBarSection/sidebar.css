@@ -1,34 +1,34 @@
 :root {
-  --PrimaryColor: hsl(275,100%,25%) ;
-  --HoverColor: #9370DB;
-  --paleGreen: hsl(240,67%,94%) ;
-  --whiteColor: hsl(0, 0%, 100%) ;
-  --blackColor:hsl(0, 0%, 18%);
-  --textColor: hsl(240, 1%, 48%) ;
-  --bgColor: hsl(220, 10%, 94%) ;
-  --greyText:rgb(190, 190, 190);
-  --inputColor: hsl(330, 12%, 97%) ;
+  --PrimaryColor: hsl(275, 100%, 25%);
+  --HoverColor: #9370db;
+  --paleGreen: hsl(240, 67%, 94%);
+  --whiteColor: hsl(0, 0%, 100%);
+  --blackColor: hsl(0, 0%, 18%);
+  --textColor: hsl(240, 1%, 48%);
+  --bgColor: hsl(220, 10%, 94%);
+  --greyText: rgb(190, 190, 190);
+  --inputColor: hsl(330, 12%, 97%);
   /*Font ang Typography*/
   --biggestFontSize: 2.5rem;
   --h1FontSize: 1.5rem;
   --h2FontSize: 1.25rem;
   --h3FontSize: 1rem;
-  --normalfontSize: .938rem;
-  --smallFontSize: .813rem;
-  --smallestFontSize: .75rem;
+  --normalfontSize: 0.938rem;
+  --smallFontSize: 0.813rem;
+  --smallestFontSize: 0.75rem;
 }
 
 .sideBar {
   background: var(--whiteColor);
   box-shadow: 1px 0px 4px var(--greyText);
-  width: 18%;
+  width: 26%;
   height: 100%;
   gap: 3rem;
   overflow: auto;
 }
 
 .sideBar .logoDiv {
-  padding: 1rem 1.5rem 0;
+  padding: 1rem 1rem 0;
   cursor: pointer;
 }
 
@@ -44,19 +44,22 @@
   color: var(--PrimaryColor);
 }
 
-.sideBar .menuDiv .divTitle, .sideBar .settingsDiv .divTitle {
+.sideBar .menuDiv .divTitle,
+.sideBar .settingsDiv .divTitle {
   font-size: var(--h3FontSize);
   color: var(--blackColor);
   padding: 0 1.5rem 1.5rem;
 }
 
-.sideBar .menuDiv .menuLists .listItem, .sideBar .settingsDiv .menuLists .listItem {
+.sideBar .menuDiv .menuLists .listItem,
+.sideBar .settingsDiv .menuLists .listItem {
   padding: 0.2rem 1.5rem;
   width: 100%;
   position: relative;
 }
 
-.sideBar .menuDiv .menuLists .listItem::before, .sideBar .settingsDiv .menuLists .listItem::before {
+.sideBar .menuDiv .menuLists .listItem::before,
+.sideBar .settingsDiv .menuLists .listItem::before {
   position: absolute;
   content: "";
   height: 0%;
@@ -68,22 +71,26 @@
   background: var(--PrimaryColor);
 }
 
-.sideBar .menuDiv .menuLists .listItem .menuLink, .sideBar .settingsDiv .menuLists .listItem .menuLink {
+.sideBar .menuDiv .menuLists .listItem .menuLink,
+.sideBar .settingsDiv .menuLists .listItem .menuLink {
   color: var(--greyText);
   font-weight: 500;
   transition: 0;
 }
 
-.sideBar .menuDiv .menuLists .listItem .menuLink .icon, .sideBar .settingsDiv .menuLists .listItem .menuLink .icon {
+.sideBar .menuDiv .menuLists .listItem .menuLink .icon,
+.sideBar .settingsDiv .menuLists .listItem .menuLink .icon {
   margin-right: 0.5rem;
 }
 
-.sideBar .menuDiv .menuLists .listItem:hover .menuLink, .sideBar .settingsDiv .menuLists .listItem:hover .menuLink {
+.sideBar .menuDiv .menuLists .listItem:hover .menuLink,
+.sideBar .settingsDiv .menuLists .listItem:hover .menuLink {
   color: var(--PrimaryColor);
   transition: 0;
 }
 
-.sideBar .menuDiv .menuLists .listItem:hover::before, .sideBar .settingsDiv .menuLists .listItem:hover::before {
+.sideBar .menuDiv .menuLists .listItem:hover::before,
+.sideBar .settingsDiv .menuLists .listItem:hover::before {
   height: 100%;
   transform: 0.3s ease;
 }

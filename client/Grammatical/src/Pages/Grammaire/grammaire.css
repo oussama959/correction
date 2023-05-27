@@ -107,3 +107,9 @@
   font-weight: bold;
   color: hsl(275, 100%, 25%);
 }
+
+@media screen and (max-width: 600px) {
+  .grammaire-container h1 {
+    margin-left: -20px;
+  }
+};

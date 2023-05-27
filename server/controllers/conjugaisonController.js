@@ -361,6 +361,7 @@ const getConjugaisonByContext = async (req, res, next) => {
 
       similar = similar.map((s) => s.context);
       similar = [...new Set(similar)];
+
       return res.status(404).json({
         success: false,
         error: "No data found",

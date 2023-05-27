@@ -145,3 +145,53 @@
   color: var(--primary-color);
 }
 /*# sourceMappingURL=conjugaison.css.map */
+@media screen and (max-width: 600px) {
+  .conjugaison-container h1 {
+    margin-left: -30px;
+  }
+  .conjugaison-container table {
+    margin-top: 1rem;
+    border-collapse: collapse;
+    border-radius: 20px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 30% 70%; /* Définit deux colonnes avec des proportions spécifiques */
+  }
+  
+  .conjugaison-container th,
+  .conjugaison-container td {
+    padding: 0.5rem;
+    font-size: var(--normal-font-size);
+    border-bottom: 1px solid var(--grey-text);
+  }
+  
+  .conjugaison-container th:first-child,
+  .conjugaison-container td:first-child {
+    font-weight: bold;
+    color: var(--primary-color);
+    background-color: var(--primary-color);
+    color: var(--white-color);
+  }
+  
+  
+  /* Affichage vertical */
+  .conjugaison-container td,
+  .conjugaison-container th {
+    display: block;
+    float: left;
+    clear: left;
+  }
+  
+  .conjugaison-container th {
+    width: 90%;
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    margin-left: 0px;
+  }
+  
+  .conjugaison-container td {
+    width: 100%;
+    margin-left: 32px;
+  }
+  
+}
