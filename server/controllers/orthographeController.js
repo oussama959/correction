@@ -6,27 +6,12 @@ const Orthographe_de = require("../models/Orthographe_de");
 const Orthographe_es = require("../models/Orthographe_es");
 const Notfound = require("../models/Notfound");
 
-exports.getOrthographe = async (req, res, next) => {
-  const { lang } = req.params;
-  if (!lang) return next(new ErrorResponse("Please provide language", 400));
-
+const getOrthographe = async (req, res, next) => {
   try {
-    let orthographe;
-    if (lang === "en") {
-      orthographe = await Orthographe_en.find().sort({ _id: -1 });
-    } else if (lang === "ar") {
-      orthographe = await Orthographe_ar.find().sort({ _id: -1 });
-    } else if (lang === "fr") {
-      orthographe = await Orthographe_fr.find().sort({ _id: -1 });
-    } else if (lang === "de") {
-      orthographe = await Orthographe_de.find().sort({ _id: -1 });
-    } else if (lang === "es") {
-      orthographe = await Orthographe_es.find().sort({ _id: -1 });
-    } else {
-      return next(
-        new ErrorResponse("Only en ar fr de es supported languages", 400)
-      );
-    }
+    let orthographe = {};
+    orthographe["en"] = await Orthographe_en.find().sort({ _id: -1 });
+    orthographe["ar"] = await Orthographe_ar.find().sort({ _id: -1 });
+    orthographe["fr"] = await Orthographe_fr.find().sort({ _id: -1 });
 
     if (orthographe)
       return res.status(200).json({
@@ -38,7 +23,7 @@ exports.getOrthographe = async (req, res, next) => {
     return next(error);
   }
 };
-exports.createOrthographe = async (req, res, next) => {
+const createOrthographe = async (req, res, next) => {
   const { lang } = req.params;
   if (!lang) return next(new ErrorResponse("Please provide language", 400));
 
@@ -115,7 +100,7 @@ exports.createOrthographe = async (req, res, next) => {
     return next(error);
   }
 };
-exports.updateOrthographe = async (req, res, next) => {
+const updateOrthographe = async (req, res, next) => {
   const { lang, id } = req.params;
   if (!lang) return next(new ErrorResponse("Please provide language", 400));
   if (!id) return next(new ErrorResponse("Please provide orthographe id", 400));
@@ -217,7 +202,7 @@ exports.updateOrthographe = async (req, res, next) => {
     return next(error);
   }
 };
-exports.deleteOrthographe = async (req, res, next) => {
+const deleteOrthographe = async (req, res, next) => {
   const { lang, id } = req.params;
   if (!lang) return next(new ErrorResponse("Please provide language", 400));
   if (!id) return next(new ErrorResponse("Please provide orthographe id", 400));
@@ -251,7 +236,7 @@ exports.deleteOrthographe = async (req, res, next) => {
   }
 };
 
-exports.getOrthographeByContext = async (req, res, next) => {
+const getOrthographeByContext = async (req, res, next) => {
   const { lang } = req.params;
   if (!lang) return next(new ErrorResponse("Please provide language", 400));
 
@@ -364,7 +349,7 @@ exports.getOrthographeByContext = async (req, res, next) => {
   }
 };
 
-exports.getOrthographeNoSearch = async (req, res, next) => {
+const getOrthographeNoSearch = async (req, res, next) => {
   const { pagenumber, perpage, lang } = req.params;
 
   try {
@@ -431,7 +416,7 @@ exports.getOrthographeNoSearch = async (req, res, next) => {
   }
 };
 
-exports.getOrthographeSearch = async (req, res, next) => {
+const getOrthographeSearch = async (req, res, next) => {
   const { pagenumber, perpage, lang } = req.params;
   const { context } = req.body;
 
@@ -498,4 +483,12 @@ exports.getOrthographeSearch = async (req, res, next) => {
   } catch (error) {
     return next(error);
   }
+};
+
+module.exports = {
+  getOrthographe,
+  getOrthographeByContext,
+  deleteOrthographe,
+  createOrthographe,
+  updateOrthographe,
 };

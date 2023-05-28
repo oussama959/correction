@@ -12,14 +12,14 @@ const {
 const router = express.Router();
 
 //SIMPLE CRUD
-router.get("/:lang", getOrthographe);
+router.get("/", getOrthographe);
 router.post("/:lang", createOrthographe);
 router.put("/:lang/:id", updateOrthographe);
 router.delete("/:lang/:id", deleteOrthographe);
 
 //TO USE
 router.post("/context/:lang", getOrthographeByContext);
-router.get("/nosearch/:lang/:perpage/:pagenumber", getOrthographeNoSearch);
-router.post("/search/:lang/:perpage/:pagenumber", getOrthographeSearch);
+// router.get("/nosearch/:lang/:perpage/:pagenumber", getOrthographeNoSearch);
+// router.post("/search/:lang/:perpage/:pagenumber", getOrthographeSearch);
 
 module.exports = router;

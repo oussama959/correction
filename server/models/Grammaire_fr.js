@@ -12,7 +12,7 @@ const grammaireFrSchema = new mongoose.Schema({
     required: [true, "Please provide a Grammatical type"],
     trim: true,
   },
-  example: {
+  Example: {
     type: String,
     trim: true,
   },

@@ -6,27 +6,12 @@ const Vocabulaire_de = require("../models/Vocabulaire_de");
 const Vocabulaire_es = require("../models/Vocabulaire_es");
 const Notfound = require("../models/Notfound");
 
-exports.getVocabulaire = async (req, res, next) => {
-  const { lang } = req.params;
-  if (!lang) return next(new ErrorResponse("Please provide language", 400));
-
+const getVocabulaire = async (req, res, next) => {
   try {
-    let vocabulaire;
-    if (lang === "en") {
-      vocabulaire = await Vocabulaire_en.find().sort({ _id: -1 });
-    } else if (lang === "ar") {
-      vocabulaire = await Vocabulaire_ar.find().sort({ _id: -1 });
-    } else if (lang === "fr") {
-      vocabulaire = await Vocabulaire_fr.find().sort({ _id: -1 });
-    } else if (lang === "de") {
-      vocabulaire = await Vocabulaire_de.find().sort({ _id: -1 });
-    } else if (lang === "es") {
-      vocabulaire = await Vocabulaire_es.find().sort({ _id: -1 });
-    } else {
-      return next(
-        new ErrorResponse("Only en ar fr de es supported languages", 400)
-      );
-    }
+    let vocabulaire = {};
+    vocabulaire["en"] = await Vocabulaire_en.find().sort({ _id: -1 });
+    vocabulaire["ar"] = await Vocabulaire_ar.find().sort({ _id: -1 });
+    vocabulaire["fr"] = await Vocabulaire_fr.find().sort({ _id: -1 });
 
     if (vocabulaire)
       return res.status(200).json({
@@ -38,7 +23,7 @@ exports.getVocabulaire = async (req, res, next) => {
     return next(error);
   }
 };
-exports.createVocabulaire = async (req, res, next) => {
+const createVocabulaire = async (req, res, next) => {
   const { lang } = req.params;
   if (!lang) return next(new ErrorResponse("Please provide language", 400));
 
@@ -115,7 +100,7 @@ exports.createVocabulaire = async (req, res, next) => {
     return next(error);
   }
 };
-exports.updateVocabulaire = async (req, res, next) => {
+const updateVocabulaire = async (req, res, next) => {
   const { lang, id } = req.params;
   if (!lang) return next(new ErrorResponse("Please provide language", 400));
   if (!id) return next(new ErrorResponse("Please provide vocabulaire id", 400));
@@ -217,7 +202,7 @@ exports.updateVocabulaire = async (req, res, next) => {
     return next(error);
   }
 };
-exports.deleteVocabulaire = async (req, res, next) => {
+const deleteVocabulaire = async (req, res, next) => {
   const { lang, id } = req.params;
   if (!lang) return next(new ErrorResponse("Please provide language", 400));
   if (!id) return next(new ErrorResponse("Please provide vocabulaire id", 400));
@@ -251,7 +236,7 @@ exports.deleteVocabulaire = async (req, res, next) => {
   }
 };
 
-exports.getVocabulaireByContext = async (req, res, next) => {
+const getVocabulaireByContext = async (req, res, next) => {
   const { lang } = req.params;
   if (!lang) return next(new ErrorResponse("Please provide language", 400));
 
@@ -362,7 +347,7 @@ exports.getVocabulaireByContext = async (req, res, next) => {
   }
 };
 
-exports.getVocabulaireNoSearch = async (req, res, next) => {
+const getVocabulaireNoSearch = async (req, res, next) => {
   const { pagenumber, perpage, lang } = req.params;
 
   try {
@@ -429,7 +414,7 @@ exports.getVocabulaireNoSearch = async (req, res, next) => {
   }
 };
 
-exports.getVocabulaireSearch = async (req, res, next) => {
+const getVocabulaireSearch = async (req, res, next) => {
   const { pagenumber, perpage, lang } = req.params;
   const { context } = req.body;
 
@@ -496,4 +481,12 @@ exports.getVocabulaireSearch = async (req, res, next) => {
   } catch (error) {
     return next(error);
   }
+};
+
+module.exports = {
+  getVocabulaire,
+  createVocabulaire,
+  deleteVocabulaire,
+  updateVocabulaire,
+  getVocabulaireByContext,
 };

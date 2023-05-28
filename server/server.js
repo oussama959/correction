@@ -29,21 +29,10 @@ app.use("/api/conjugaison", conjugaisonRoutes);
 app.use("/api/grammaire", grammaireRoutes);
 app.use("/api/orthographe", orthographeRoutes);
 app.use("/api/vocabulaire", vocabulaireRoutes);
-// app.use("/api/detect", detectionRoutes);
-// app.use("/api/notfound", notfoundRoutes);
+app.use("/api/notfound", notfoundRoutes);
 app.use("/api/comment", commentRoutes);
-// app.use(errorHandler);
+app.use(errorHandler);
 
- //router.post("/register", authController.register);
- //router.post("/login", authController.login);
- //router.post("/forgot-password", authController.forgotPassword);
- //router.post("/reset-password", authController.resetPassword);
-
-//router.get("/admin", authController.isAdmin, (req, res) => {
-  // res.status(200).json({ message: "Page d'administration" });
-//});
-
-//server start
 mongoose
   .connect(process.env.MONGO_URI, {
     useNewUrlParser: true,

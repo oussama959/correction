@@ -2,8 +2,10 @@ const Notfound = require("../models/Notfound");
 const ErrorResponse = require("../utils/errorResponse");
 
 exports.getNotfound = async (req, res, next) => {
+  sort = { _id: -1 };
+
   try {
-    const notfoundlist = await Notfound.find({});
+    const notfoundlist = await Notfound.find({}).sort(sort);
 
     return res.status(200).json({
       success: true,

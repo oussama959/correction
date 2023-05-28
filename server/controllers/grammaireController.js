@@ -7,26 +7,11 @@ const Grammaire_es = require("../models/Grammaire_es");
 const Notfound = require("../models/Notfound");
 
 const getGrammaire = async (req, res, next) => {
-  const { lang } = req.params;
-  if (!lang) return next(new ErrorResponse("Please provide language", 400));
-
   try {
-    let grammaire;
-    if (lang === "en") {
-      grammaire = await Grammaire_en.find().sort({ _id: -1 });
-    } else if (lang === "ar") {
-      grammaire = await Grammaire_ar.find().sort({ _id: -1 });
-    } else if (lang === "fr") {
-      grammaire = await Grammaire_fr.find().sort({ _id: -1 });
-    } else if (lang === "de") {
-      grammaire = await Grammaire_de.find().sort({ _id: -1 });
-    } else if (lang === "es") {
-      grammaire = await Grammaire_es.find().sort({ _id: -1 });
-    } else {
-      return next(
-        new ErrorResponse("Only en ar fr de es supported languages", 400)
-      );
-    }
+    let grammaire = {};
+    grammaire["en"] = await Grammaire_en.find().sort({ _id: -1 });
+    grammaire["ar"] = await Grammaire_ar.find().sort({ _id: -1 });
+    grammaire["fr"] = await Grammaire_fr.find().sort({ _id: -1 });
 
     if (grammaire)
       return res.status(200).json({
@@ -504,4 +489,8 @@ const getGrammaireSearch = async (req, res, next) => {
 
 module.exports = {
   getGrammaireByContext,
+  getGrammaire,
+  deleteGrammaire,
+  createGrammaire,
+  updateGrammaire,
 };

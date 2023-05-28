@@ -1,21 +1,19 @@
 const express = require("express");
 const {
   getConjugaison,
+  getConjugaisonByContext,
+  deleteConjugaison,
   createConjugaison,
   updateConjugaison,
-  deleteConjugaison,
-  getConjugaisonByContext,
-  getConjugaisonNoSearch,
-  getConjugaisonSearch,
 } = require("../controllers/conjugaisonController");
 
 const router = express.Router();
 
 //SIMPLE CRUD
-// router.get("/:lang", getConjugaison);
-// router.post("/:lang", createConjugaison);
-// router.put("/:lang/:id", updateConjugaison);
-// router.delete("/:lang/:id", deleteConjugaison);
+router.get("/", getConjugaison);
+router.post("/:lang", createConjugaison);
+router.put("/:lang/:id", updateConjugaison);
+router.delete("/:lang/:id", deleteConjugaison);
 
 // TO USE
 router.post("/context/:lang", getConjugaisonByContext);

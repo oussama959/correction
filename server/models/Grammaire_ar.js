@@ -12,7 +12,7 @@ const grammaireArSchema = new mongoose.Schema({
     required: [true, "Please provide an answer"],
     trim: true,
   },
-  examples: [
+  Examples: [
     {
       type: String,
       trim: true,

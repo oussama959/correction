@@ -7,26 +7,11 @@ const Conjugaison_es = require("../models/Conjugaison_es");
 const Notfound = require("../models/Notfound");
 
 const getConjugaison = async (req, res, next) => {
-  const { lang } = req.params;
-  if (!lang) return next(new ErrorResponse("Please provide language", 400));
-
   try {
-    let conjugaison;
-    if (lang === "en") {
-      conjugaison = await Conjugaison_en.find().sort({ _id: -1 });
-    } else if (lang === "ar") {
-      conjugaison = await Conjugaison_ar.find().sort({ _id: -1 });
-    } else if (lang === "fr") {
-      conjugaison = await Conjugaison_fr.find().sort({ _id: -1 });
-    } else if (lang === "de") {
-      conjugaison = await Conjugaison_de.find().sort({ _id: -1 });
-    } else if (lang === "es") {
-      conjugaison = await Conjugaison_es.find().sort({ _id: -1 });
-    } else {
-      return next(
-        new ErrorResponse("Only en ar fr de es supported languages", 400)
-      );
-    }
+    let conjugaison = {};
+    conjugaison["en"] = await Conjugaison_en.find().sort({ _id: -1 });
+    conjugaison["ar"] = await Conjugaison_ar.find().sort({ _id: -1 });
+    conjugaison["fr"] = await Conjugaison_fr.find().sort({ _id: -1 });
 
     if (conjugaison)
       return res.status(200).json({
@@ -226,18 +211,20 @@ const deleteConjugaison = async (req, res, next) => {
   if (!lang) return next(new ErrorResponse("Please provide language", 400));
   if (!id) return next(new ErrorResponse("Please provide conjugaison id", 400));
 
+  console.log(lang, id);
+
   try {
     let conjugaison;
-    if (lang === "en") {
-      conjugaison = await Conjugaison_en.findByIdAndDelete(id, { new: true });
+    if (lang === "fr") {
+      conjugaison = await Conjugaison_fr.findByIdAndDelete(id);
     } else if (lang === "ar") {
-      conjugaison = await Conjugaison_ar.findByIdAndDelete(id, { new: true });
-    } else if (lang === "fr") {
-      conjugaison = await Conjugaison_fr.findByIdAndDelete(id, { new: true });
+      conjugaison = await Conjugaison_ar.findByIdAndDelete(id);
+    } else if (lang === "en") {
+      conjugaison = await Conjugaison_en.findByIdAndDelete(id);
     } else if (lang === "de") {
-      conjugaison = await Conjugaison_de.findByIdAndDelete(id, { new: true });
+      conjugaison = await Conjugaison_de.findByIdAndDelete(id);
     } else if (lang === "es") {
-      conjugaison = await Conjugaison_es.findByIdAndDelete(id, { new: true });
+      conjugaison = await Conjugaison_es.findByIdAndDelete(id);
     } else {
       return next(
         new ErrorResponse("Only en ar fr de es supported languages", 400)
@@ -511,4 +498,8 @@ const getConjugaisonSearch = async (req, res, next) => {
 
 module.exports = {
   getConjugaisonByContext,
+  getConjugaison,
+  deleteConjugaison,
+  createConjugaison,
+  updateConjugaison,
 };

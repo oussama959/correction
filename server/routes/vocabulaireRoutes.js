@@ -12,10 +12,10 @@ const {
 const router = express.Router();
 
 //SIMPLE CRUD
-// router.get("/:lang", getVocabulaire);
-// router.post("/:lang", createVocabulaire);
-// router.put("/:lang/:id", updateVocabulaire);
-// router.delete("/:lang/:id", deleteVocabulaire);
+router.get("/", getVocabulaire);
+router.post("/:lang", createVocabulaire);
+router.put("/:lang/:id", updateVocabulaire);
+router.delete("/:lang/:id", deleteVocabulaire);
 
 //TO USE
 router.post("/context/:lang", getVocabulaireByContext);
