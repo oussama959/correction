@@ -11,11 +11,11 @@ const App = () => {
     <div>
       <Router>
         <Routes>
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
+          {/* <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} /> */}
           <Route path="/*" index={true} element={<HomePage />} />
-          <Route path="/forget-password" element={<ForgetPassword />} />
-          <Route path="/change-password" element={<ChangePassword />} />
+          {/* <Route path="/forget-password" element={<ForgetPassword />} /> */}
+          {/* <Route path="/change-password" element={<ChangePassword />} /> */}
         </Routes>
       </Router>
     </div>

@@ -2,7 +2,7 @@ import React, { useState, useRef } from "react";
 import { IoIosCopy } from "react-icons/io";
 import { AiFillDelete } from "react-icons/ai";
 import "./listing.css";
-
+import { LineProgressBar } from "@frogress/line";
 import { useTranslation } from "react-i18next";
 import { correct } from "../../api";
 
@@ -72,6 +72,12 @@ const Listing = ({ isHidden }) => {
     setRemainingCount(1000 - content.length);
   };
 
+  const getTense = (tenses) => {
+    if (typeof tenses == "array") {
+      return tenses.map((t) => t + " ");
+    } else return tenses;
+  };
+
   return (
     <header>
       <div className="listingSection">
@@ -115,17 +121,52 @@ const Listing = ({ isHidden }) => {
             <div>
               <label>Language :</label>
               <p>{correction.maxLanguage}</p>
-              <div className="flex gap-4 mb-4 ">
-                <span className="bg-white rounded-md p-4 w-full">
-                  English: {correction.language.en}%
-                </span>
-                <span className="bg-white rounded-md p-4 w-full">
-                  Francais: {correction.language.fr}%
-                </span>
-                <span className="bg-white rounded-md p-4 w-full">
-                  Arabic: {correction.language.ar}%
-                </span>
+
+              <div className="my-6 w-[100%]">
+                <div
+                  style={{
+                    width:
+                      Math.round(correction.language.en) == 0
+                        ? "14%"
+                        : `${correction.language.en + 14}%`,
+                  }}
+                  className={`my-3 bg-gradient-to-r from-[#9e57dc] to-[#7b37b8] rounded-full font-semibold text-white flex items-center py-2 ps-6`}
+                >
+                  English {correction.language.en}%
+                </div>
+                <div
+                  style={{
+                    width:
+                      Math.round(correction.language.fr) == 0
+                        ? "14%"
+                        : `${correction.language.fr + 14}%`,
+                  }}
+                  className={`my-3 bg-gradient-to-r from-[#9e57dc] to-[#7b37b8] rounded-full font-semibold text-white flex items-center py-2 ps-6`}
+                >
+                  Frensh {correction.language.fr}%
+                </div>
+                <div
+                  style={{
+                    width:
+                      Math.round(correction.language.ar) == 0
+                        ? "14%"
+                        : `${correction.language.ar + 14}%`,
+                  }}
+                  className={`my-3 bg-gradient-to-r from-[#9e57dc] to-[#7b37b8] rounded-full font-semibold text-white flex items-center py-2 ps-6`}
+                >
+                  Arabic {correction.language.ar}%
+                </div>
               </div>
+            </div>
+            <div>
+              <label>Tense :</label>
+              {correction.maxLanguage === "English" ? (
+                <p>The language of the text is {getTense(correction.tense)}</p>
+              ) : correction.maxLanguage === "Français" ? (
+                <p>La langue du text est {getTense(correction.tense)}</p>
+              ) : (
+                <p>لغة النص هي {getTense(correction.tense)}</p>
+              )}
             </div>
             <div>
               <label>Form :</label>

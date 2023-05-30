@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "./conjugaison.css";
 import { getConjugaison } from "../../api";
+import { useTranslation } from "react-i18next";
 
 const Conjugaison = () => {
   const [formData, setFormData] = useState({
@@ -66,12 +67,14 @@ const Conjugaison = () => {
     futur: ["futur simple", "futur antérieur"],
   };
 
+  const { t } = useTranslation();
+
   return (
     <div className="conjugaison-container">
       <div>
-        <h1>Conjugaison</h1>
+        <h1>{t("Conjugaison")}</h1>
         <label>
-          Verbe :
+          {t("Verb")} :
           <input type="text" name="context" onChange={handleChange} />
         </label>
         <label>

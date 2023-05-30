@@ -35,6 +35,8 @@ const resources = {
         ButtonText: "Go to help Center",
         ButtonTextAdmin: "Examine",
       },
+      Verb: "Verb",
+      Conjugaison: "Conjugaison",
     },
   },
   fr: {
@@ -66,6 +68,8 @@ const resources = {
         ButtonText: "Contactez-nous",
         ButtonTextAdmin: "Examiner",
       },
+      Verb: "Verbe",
+      Conjugaison: "Conjugaison",
     },
   },
   ar: {
@@ -98,6 +102,8 @@ const resources = {
         ButtonText: "قم بالوصول إلى مركز المساعدة",
         ButtonTextAdmin: "فحص",
       },
+      Verb: "الفعل",
+      Conjugaison: "التصريف",
     },
   },
 };

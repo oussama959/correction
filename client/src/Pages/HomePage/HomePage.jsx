@@ -11,12 +11,10 @@ function Dashboard() {
   const { i18n } = useTranslation();
   const currentLanguage = i18n.language;
 
-  const isAdmin = true;
-
-  console.log(isAdmin);
+  const isAdmin = false; // bch yjibha mel login
 
   return isAdmin ? (
-    <div dir="LTR" className="container">
+    <div dir={currentLanguage === "ar" ? "RTL" : "LTR"} className="container">
       <DashboardSideBar />
       <DashboardBody />
     </div>
