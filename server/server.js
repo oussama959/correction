@@ -7,15 +7,18 @@ const grammaireRoutes = require("./routes/grammaireRoutes");
 const conjugaisonRoutes = require("./routes/conjugaisonRoutes");
 const orthographeRoutes = require("./routes/orthographeRoutes");
 const vocabulaireRoutes = require("./routes/vocabulaireRoutes");
-const commentRoutes = require("./routes/commentRoutes");
-const detectionRoutes = require("./routes/detectionRoutes");
+const supportRoutes = require("./routes/supportRoutes");
 const notfoundRoutes = require("./routes/notfoundRoutes");
+const userRoutes = require("./routes/usersRoutes");
 
 //configuration and initialisation
 dotenv.config({ path: "./config/.env" });
 const app = express();
-
-app.use(cors());
+const corsOptions = {
+  origin: true, //included origin as true
+  credentials: true, //included credentials as true
+};
+app.use(cors(corsOptions));
 app.use(express.json({ limit: "50mb" }));
 app.use(express.urlencoded({ limit: "50mb", extended: true }));
 
@@ -25,12 +28,13 @@ app.get("/", (req, res) => {
 });
 
 //routes
+app.use("/api/users", userRoutes);
 app.use("/api/conjugaison", conjugaisonRoutes);
 app.use("/api/grammaire", grammaireRoutes);
 app.use("/api/orthographe", orthographeRoutes);
 app.use("/api/vocabulaire", vocabulaireRoutes);
 app.use("/api/notfound", notfoundRoutes);
-app.use("/api/comment", commentRoutes);
+app.use("/api/support", supportRoutes);
 app.use(errorHandler);
 
 mongoose

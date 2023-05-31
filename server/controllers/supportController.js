@@ -26,6 +26,7 @@ const createComment = async (req, res) => {
 // Route pour obtenir tous les commentaires
 const getAllComments = async (req, res) => {
   Comment.find()
+    .sort({ _id: -1 })
     .then((comments) => {
       res.status(200).json(comments);
     })

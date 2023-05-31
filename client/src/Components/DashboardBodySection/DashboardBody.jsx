@@ -9,12 +9,7 @@ import DashboardConjugaison from "../../Dashboard/Conjugaison/DashboardConjugais
 import DashboardGrammaire from "../../Dashboard/Grammaire/DashboardGrammaire";
 import DashboardOrthographe from "../../Dashboard/Orthographe/DashboardOrthographe";
 import DashboardVocabulaire from "../../Dashboard/vocabulaire/DashboardVocabulaire";
-import Conjugaison from "../../Pages/Conjugaison/Conjugaison";
-import Grammaire from "../../Pages/Grammaire/Grammaire";
-import Orthographe from "../../Pages/Orthographe/Orthographe";
-import Vocabulaire from "../../Pages/Vocabulaire/Vocabulaire";
-import AboutUS from "../../Pages/AboutUS/AboutUS";
-import Listing from "../../Pages/Correction/Listing";
+import DashboardSupport from "../../Dashboard/Support/DashboardSupport";
 
 const DashboardBody = () => {
   const [showListing, setShowListing] = useState(true);
@@ -55,29 +50,9 @@ const DashboardBody = () => {
             path="/dashboard/vocabulaire"
             element={<DashboardVocabulaire toggleListing={toggleListing} />}
           />
-
-          {/* CLIENT */}
-
-          <Route path="/" element={<Listing />} />
           <Route
-            path="conjugaison"
-            element={<Conjugaison toggleListing={toggleListing} />}
-          />
-          <Route
-            path="/grammaire"
-            element={<Grammaire toggleListing={toggleListing} />}
-          />
-          <Route
-            path="/orthographe"
-            element={<Orthographe toggleListing={toggleListing} />}
-          />
-          <Route
-            path="/vocabulaire"
-            element={<Vocabulaire toggleListing={toggleListing} />}
-          />
-          <Route
-            path="/aboutus"
-            element={<AboutUS toggleListing={toggleListing} />}
+            path="/dashboard/support"
+            element={<DashboardSupport toggleListing={toggleListing} />}
           />
         </Routes>
       </div>

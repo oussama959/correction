@@ -11,16 +11,21 @@ import germany from "../../assets/germany.png";
 import spain from "../../assets/spain.png";
 
 import { useTranslation } from "react-i18next";
+import { useSelector } from "react-redux";
 
 const Top = () => {
   const { t, i18n } = useTranslation();
+
+  const { userInfo } = useSelector((state) => state.auth);
 
   return (
     <div className="topSection">
       <div className="headerSection flex">
         <div className="title">
           <h1>{t("welcome")}</h1>
-          <p>{t("hello")} User-name</p>
+          <p>
+            {t("hello")} {userInfo.name}
+          </p>
         </div>
 
         <div className="searchBar flex">

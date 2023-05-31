@@ -1,7 +1,7 @@
 import React from "react";
 import { useState } from "react";
 import "./sidebar.css";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import LOGO from "../../assets/LOGO.png";
 import { GiSilverBullet } from "react-icons/gi";
 import { TbBrandGrammarly } from "react-icons/tb";
@@ -14,9 +14,11 @@ import { useTranslation } from "react-i18next";
 import Modal from "react-modal";
 import HELP from "../../assets/helpcenter.png";
 import { createComment } from "../../api";
+import { logout } from "../../slices/authSlice";
+import { useLogoutMutation } from "../../slices/usersApiSlice";
+import { useDispatch } from "react-redux";
 
 const Sidebar = () => {
-  const [darkMode, setDarkMode] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const [commentData, setCommentData] = useState({
     user: "Roukaya chelly",
@@ -24,24 +26,8 @@ const Sidebar = () => {
   });
   const [commentSent, setCommentSent] = useState(false);
 
-  const handleDarkModeClick = () => {
-    setDarkMode(!darkMode);
-    const root = document.documentElement;
-    if (darkMode) {
-      root.style.setProperty("--h2FontSize", "#000");
-      root.style.setProperty("--bgColor", "hsl(0, 0%, 18%)");
-      root.style.setProperty("--blackColor", "#ffffff");
-      root.style.setProperty("--textColor", "#ffffff");
-    } else {
-      root.style.setProperty("--bgColor", "hsl(220, 10%, 94%)");
-      root.style.setProperty("--blackColor", "#000000");
-      root.style.setProperty("--textColor", "hsl(240, 1%, 48%)");
-    }
-  };
-
   const { t } = useTranslation();
   const isRTL = t.language === "ar";
-  
 
   const handleOpenModal = () => {
     setShowModal(true);
@@ -76,7 +62,21 @@ const Sidebar = () => {
 
   const handleChange = (event) => {
     setCommentData({ ...commentData, [event.target.name]: event.target.value });
-    console.log(commentData);
+  };
+
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const [logoutApiCall] = useLogoutMutation();
+
+  const handleLogout = async () => {
+    try {
+      await logoutApiCall().unwrap();
+      dispatch(logout());
+      navigate("/login");
+    } catch (err) {
+      console.log(err);
+    }
   };
 
   return (
@@ -137,17 +137,17 @@ const Sidebar = () => {
           </li>
 
           <li className="listItem">
-            <button className="menuLink flex" onClick={handleDarkModeClick}>
+            <button className="menuLink flex">
               <MdModeNight className="icon" />
               <span className="smalltext">{t("ModeSombre")}</span>
             </button>
           </li>
 
           <li className="listItem">
-            <a herf="#" className="menuLink flex">
+            <button className="menuLink flex" onClick={handleLogout}>
               <FiLogOut className="icon" />
               <span className="smalltext">{t("LogOut")}</span>
-            </a>
+            </button>
           </li>
         </ul>
       </div>

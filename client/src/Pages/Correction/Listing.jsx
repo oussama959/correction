@@ -2,7 +2,6 @@ import React, { useState, useRef } from "react";
 import { IoIosCopy } from "react-icons/io";
 import { AiFillDelete } from "react-icons/ai";
 import "./listing.css";
-import { LineProgressBar } from "@frogress/line";
 import { useTranslation } from "react-i18next";
 import { correct } from "../../api";
 

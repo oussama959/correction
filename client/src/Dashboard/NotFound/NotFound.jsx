@@ -8,7 +8,6 @@ const NotFound = () => {
   const navigate = useNavigate();
 
   const queryClient = useQueryClient();
-  const [showModal, setShowModal] = useState(false);
   const { data: notFound } = useQuery("notFound", getNotFound);
 
   const deleteNotFoundMutation = useMutation(deleteNotFound, {
@@ -16,10 +15,6 @@ const NotFound = () => {
       queryClient.invalidateQueries("notFound");
     },
   });
-
-  const closeModal = () => {
-    setShowModal(false);
-  };
 
   const handleAjout = (type) => {
     switch (type) {

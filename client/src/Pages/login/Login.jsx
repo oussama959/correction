@@ -1,12 +1,41 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import logo from "../../assets/LOGO.png";
 import { Link, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { useLoginMutation } from "../../slices/usersApiSlice";
+import { toast } from "react-toastify";
+import { setCredentials } from "../../slices/authSlice";
 
 function Login() {
+  const [email, setEmail] = useState(null);
+  const [password, setPassword] = useState(null);
+
   const navigate = useNavigate();
-  const handleSubmit = (event) => {
+  const dispatch = useDispatch();
+
+  const [login] = useLoginMutation();
+
+  const { userInfo } = useSelector((state) => state.auth);
+
+  useEffect(() => {
+    if (userInfo) {
+      navigate("/");
+    }
+  }, [userInfo, navigate]);
+
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    navigate("/");
+
+    if (email && password) {
+      try {
+        const authResponse = await login({ email, password }).unwrap();
+        dispatch(setCredentials(authResponse));
+        navigate("/");
+      } catch (err) {
+        console.log(err);
+        toast.error(err?.data?.message || err.error);
+      }
+    }
   };
 
   return (
@@ -40,6 +69,7 @@ function Login() {
                     id="email"
                     className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-indigo-600 focus:border-indigo-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                     placeholder="name@company.com"
+                    onChange={(event) => setEmail(event.target.value)}
                   />
                 </div>
                 <div>
@@ -55,6 +85,7 @@ function Login() {
                     id="password"
                     placeholder="••••••••"
                     className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-indigo-600 focus:border-indigo-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                    onChange={(event) => setPassword(event.target.value)}
                   />
                 </div>
                 <div className="flex items-center justify-between">

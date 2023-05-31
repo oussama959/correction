@@ -2,22 +2,6 @@ import axios from "axios";
 
 const API_URL = "http://localhost:4000/api";
 
-export const createComment = async (commentData) => {
-  return axios
-    .post(`${API_URL}/comment`, commentData)
-    .then((response) => {
-      if (response.status === 200) {
-        return response.data;
-      } else {
-        throw new Error("Failed to create comment");
-      }
-    })
-    .catch((error) => {
-      console.error(error);
-      throw new Error("Failed to create comment");
-    });
-};
-
 export const getConjugaison = async (formData) => {
   return axios
     .post(`${API_URL}/conjugaison/context/${formData.lang}`, formData)
@@ -29,7 +13,6 @@ export const getConjugaison = async (formData) => {
       }
     })
     .catch((error) => {
-      console.error(error);
       throw new Error("Failed to get conjugaison");
     });
 };
@@ -191,8 +174,6 @@ export const createOrthographe = async ({ formData }) => {
 };
 
 export const updateOrthographe = async ({ formData, id }) => {
-  console.log(formData);
-  console.log(id);
   const response = await axios.put(
     `${API_URL}/orthographe/${formData.lang}/${id}  `,
     formData
@@ -221,11 +202,31 @@ export const createVocabulaire = async ({ formData }) => {
 };
 
 export const updateVocabulaire = async ({ formData, id }) => {
-  console.log(formData);
-  console.log(id);
   const response = await axios.put(
     `${API_URL}/vocabulaire/${formData.lang}/${id}  `,
     formData
   );
   return response.data;
+};
+
+// Support API's
+
+export const getAllComments = async () => {
+  const response = await axios.get(`${API_URL}/support/comments`);
+  return response.data;
+};
+
+export const createComment = async (commentData) => {
+  return axios
+    .post(`${API_URL}/support/comments`, commentData)
+    .then((response) => {
+      if (response.status === 200) {
+        return response.data;
+      } else {
+        throw new Error("Failed to create comment");
+      }
+    })
+    .catch((error) => {
+      throw new Error("Failed to create comment");
+    });
 };

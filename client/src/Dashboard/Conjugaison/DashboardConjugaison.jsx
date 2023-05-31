@@ -16,14 +16,15 @@ const DashboardConjugaison = () => {
 
   const [formData, setFormData] = useState({
     context: "",
-    a1: "",
-    a2: "",
-    a3: "",
-    a4: "",
-    a5: "",
-    a6: "",
-    a7: "",
-    a8: "",
+    temps: "present",
+    je: "",
+    tu: "",
+    il: "",
+    elle: "",
+    nous: "",
+    vous: "",
+    ils: "",
+    elles: "",
     lang: "fr",
   });
 
@@ -39,27 +40,44 @@ const DashboardConjugaison = () => {
   const [showModal, setShowModal] = useState(false);
   const [modalMode, setModalMode] = useState(null);
 
+  const clearForm = () => {
+    setFormData({
+      context: "",
+      temps: "",
+      je: "",
+      tu: "",
+      il: "",
+      elle: "",
+      nous: "",
+      vous: "",
+      ils: "",
+      elles: "",
+      lang: "fr",
+    });
+  };
+
   const toggleModal = (mode) => {
     if (mode === "add" || mode === "edit") {
       setModalMode(mode);
     } else {
       setModalMode(null);
     }
-    setShowModal(!showModal);
     if (showModal) {
       setFormData({
         context: "",
-        a1: "",
-        a2: "",
-        a3: "",
-        a4: "",
-        a5: "",
-        a6: "",
-        a7: "",
-        a8: "",
+        temps: "",
+        je: "",
+        tu: "",
+        il: "",
+        elle: "",
+        nous: "",
+        vous: "",
+        ils: "",
+        elles: "",
         lang: "fr",
       });
     }
+    setShowModal(!showModal);
   };
 
   const queryClient = useQueryClient();
@@ -95,7 +113,6 @@ const DashboardConjugaison = () => {
           <div>
             <label htmlFor="lang">Sélectionner la langue</label>
             <select
-              id="lang"
               name="lang"
               onChange={(event) => setLang(event.target.value)}
             >
@@ -143,7 +160,7 @@ const DashboardConjugaison = () => {
             <tbody>
               <ConjugaisonRows
                 lang={lang}
-                data={Conjugaison[lang]}
+                data={Conjugaison[lang] || []}
                 deleteConjugaisonMutation={deleteConjugaisonMutation}
                 toggleModal={toggleModal}
                 setFormData={setFormData}
@@ -163,6 +180,7 @@ const DashboardConjugaison = () => {
         updateConjugaisonMutation={updateConjugaisonMutation}
         toggleModal={toggleModal}
         modalMode={modalMode}
+        clearForm={clearForm}
       />
     </div>
   );
@@ -181,15 +199,14 @@ const ConjugaisonRows = ({
     <tr>
       <td>{c.context}</td>
       <td>{c.temps}</td>
-      <td>{lang === "en" ? c.i : c.je}</td>
-      <td>{lang === "en" ? c.you_s : c.tu}</td>
-      <td>{lang === "en" ? c.he : c.il}</td>
-      <td>{lang === "en" ? c.she : c.elle}</td>
-      <td>{lang === "en" ? c.we : c.nous}</td>
-      <td>{lang === "en" ? c.you_p : c.vous}</td>
-      <td>{lang === "en" ? c.it : c.ils}</td>
-
-      <td>{lang === "en" ? c.they : c.elles}</td>
+      <td>{c.je}</td>
+      <td>{c.tu}</td>
+      <td>{c.il}</td>
+      <td>{c.elle}</td>
+      <td>{c.nous}</td>
+      <td>{c.vous}</td>
+      <td>{c.ils}</td>
+      <td>{c.elles}</td>
       <td>
         <div className="flex gap-2">
           <button
@@ -224,8 +241,19 @@ const ConjugaisonModal = ({
   createConjugaisonMutation,
   updateConjugaisonMutation,
   modalMode,
+  clearForm,
 }) => {
-  console.log(formData);
+  const tenseOption = {
+    present: ["présent"],
+    passe: [
+      "passé composé",
+      "imparfait",
+      "passé simple",
+      "plus-que-parfait",
+      "passé antérieur",
+    ],
+    futur: ["futur simple", "futur antérieur"],
+  };
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -235,6 +263,7 @@ const ConjugaisonModal = ({
       updateConjugaisonMutation.mutate({ formData, id: formData._id });
     }
     toggleModal();
+    clearForm();
   };
 
   return (
@@ -269,11 +298,10 @@ const ConjugaisonModal = ({
               />
             </div>
             <div className="w-full">
-              <label htmlFor="formLang">Langue</label>
+              <label htmlFor="formTemps">Langue</label>
               <select
-                id="formLang"
-                disabled={modalMode === "edit" ? true : false}
                 name="lang"
+                disabled={modalMode === "edit" ? true : false}
                 value={formData.lang}
                 onChange={handleChange}
               >
@@ -289,12 +317,19 @@ const ConjugaisonModal = ({
               <label htmlFor="formTemps">Temps</label>
               <select
                 id="formTemps"
-                disabled={modalMode === "edit" ? true : false}
-                name="temps"
                 value={formData.temps}
+                name="temps"
                 onChange={handleChange}
               >
-                <option value="fr">Présent</option>
+                {Object.keys(tenseOption).map((tense) => (
+                  <optgroup className="my-2" label={tense.toUpperCase()}>
+                    {tenseOption[tense].map((t, index) => (
+                      <option key={index} value={t}>
+                        {t}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
               </select>
             </div>
           </div>
@@ -305,10 +340,10 @@ const ConjugaisonModal = ({
               <input
                 type="text"
                 id="a1"
-                name="a1"
+                name="je"
                 placeholder={formData.lang === "en" ? "i" : "je"}
                 onChange={handleChange}
-                value={formData.context}
+                value={formData.je}
               />
             </div>
 
@@ -319,10 +354,10 @@ const ConjugaisonModal = ({
               <input
                 type="text"
                 id="a2"
-                name="a2"
+                name="tu"
                 placeholder={formData.lang === "en" ? "you_s" : "tu"}
                 onChange={handleChange}
-                value={formData.context}
+                value={formData.tu}
               />
             </div>
           </div>
@@ -333,10 +368,10 @@ const ConjugaisonModal = ({
               <input
                 type="text"
                 id="a3"
-                name="a3"
+                name="il"
                 placeholder={formData.lang === "en" ? "he" : "il"}
                 onChange={handleChange}
-                value={formData.context}
+                value={formData.il}
               />
             </div>
 
@@ -347,10 +382,10 @@ const ConjugaisonModal = ({
               <input
                 type="text"
                 id="a4"
-                name="a4"
+                name="elle"
                 placeholder={formData.lang === "en" ? "she" : "elle"}
                 onChange={handleChange}
-                value={formData.context}
+                value={formData.elle}
               />
             </div>
           </div>
@@ -363,10 +398,10 @@ const ConjugaisonModal = ({
               <input
                 type="text"
                 id="a5"
-                name="a5"
+                name="nous"
                 placeholder={formData.lang === "en" ? "we" : "nous"}
                 onChange={handleChange}
-                value={formData.context}
+                value={formData.nous}
               />
             </div>
 
@@ -377,10 +412,10 @@ const ConjugaisonModal = ({
               <input
                 type="text"
                 id="a6"
-                name="a6"
+                name="vous"
                 placeholder={formData.lang === "en" ? "you_p" : "vous"}
                 onChange={handleChange}
-                value={formData.context}
+                value={formData.vous}
               />
             </div>
           </div>
@@ -388,15 +423,15 @@ const ConjugaisonModal = ({
           <div className="flex w-full justify-between gap-3">
             <div className="w-full">
               <label htmlFor="a1">
-                {formData.lang === "en" ? "it" : "ils"}
+                {formData.lang === "en" ? "it" : "ils "}
               </label>
               <input
                 type="text"
                 id="a7"
-                name="a7"
+                name="ils"
                 placeholder={formData.lang === "en" ? "it" : "ils"}
                 onChange={handleChange}
-                value={formData.context}
+                value={formData.ils}
               />
             </div>
 
@@ -407,10 +442,10 @@ const ConjugaisonModal = ({
               <input
                 type="text"
                 id="a8"
-                name="a8"
+                name="elles"
                 placeholder={formData.lang === "en" ? "they" : "elles"}
                 onChange={handleChange}
-                value={formData.context}
+                value={formData.elles}
               />
             </div>
           </div>

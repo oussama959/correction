@@ -1,19 +1,24 @@
 import React from "react";
 import Body from "../../Components/BodySection/Body";
 import Sidebar from "../../Components/SideBarSection/Sidebar";
-import "../../app.css";
+import { useSelector } from "react-redux";
 
 import { useTranslation } from "react-i18next";
 import DashboardSideBar from "../../Components/DashboardSideBarSection/DashboardSideBar";
 import DashboardBody from "../../Components/DashboardBodySection/DashboardBody";
 
-function Dashboard() {
+import "../../app.css";
+import { Navigate } from "react-router-dom";
+
+function HomePage() {
   const { i18n } = useTranslation();
   const currentLanguage = i18n.language;
 
-  const isAdmin = false; // bch yjibha mel login
+  const { userInfo } = useSelector((state) => state.auth);
 
-  return isAdmin ? (
+  return !userInfo ? (
+    <Navigate to="/login" replace />
+  ) : userInfo.isAdmin ? (
     <div dir={currentLanguage === "ar" ? "RTL" : "LTR"} className="container">
       <DashboardSideBar />
       <DashboardBody />
@@ -26,4 +31,4 @@ function Dashboard() {
   );
 }
 
-export default Dashboard;
+export default HomePage;

@@ -21,44 +21,44 @@ const conjugaisonEnSchema = new mongoose.Schema({
     ],
     trim: true,
   },
-  i: {
+  je: {
     type: String,
-    required: [true, "Please provide conjugaison for: I"],
+    required: [true, "Please provide conjugaison for: je"],
     trim: true,
   },
-  you_s: {
+  tu: {
     type: String,
-    required: [true, "Please provide conjugaison for: You singular"],
+    required: [true, "Please provide conjugaison for: tu"],
     trim: true,
   },
-  he: {
+  il: {
     type: String,
-    required: [true, "Please provide conjugaison for: He"],
+    required: [true, "Please provide conjugaison for: il"],
     trim: true,
   },
-  she: {
+  elle: {
     type: String,
-    required: [true, "Please provide conjugaison for: She"],
+    required: [true, "Please provide conjugaison for: elle"],
     trim: true,
   },
-  it: {
+  nous: {
     type: String,
-    required: [true, "Please provide conjugaison for: It"],
+    required: [true, "Please provide conjugaison for: nous"],
     trim: true,
   },
-  we: {
+  vous: {
     type: String,
-    required: [true, "Please provide conjugaison for: We"],
+    required: [true, "Please provide conjugaison for: vous"],
     trim: true,
   },
-  you_p: {
+  ils: {
     type: String,
-    required: [true, "Please provide conjugaison for: You plural"],
+    required: [true, "Please provide conjugaison for: ils"],
     trim: true,
   },
-  they: {
+  elles: {
     type: String,
-    required: [true, "Please provide conjugaison for: They"],
+    required: [true, "Please provide conjugaison for: elles"],
     trim: true,
   },
 });
