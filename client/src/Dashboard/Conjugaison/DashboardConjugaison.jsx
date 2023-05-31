@@ -16,7 +16,7 @@ const DashboardConjugaison = () => {
 
   const [formData, setFormData] = useState({
     context: "",
-    temps: "present",
+    temps: "présent",
     je: "",
     tu: "",
     il: "",
@@ -257,6 +257,8 @@ const ConjugaisonModal = ({
 
   const handleSubmit = (event) => {
     event.preventDefault();
+
+    console.log(formData);
     if (modalMode === "add") {
       createConjugaisonMutation.mutate({ formData });
     } else if (modalMode === "edit") {

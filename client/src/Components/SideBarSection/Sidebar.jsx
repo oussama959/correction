@@ -16,12 +16,15 @@ import HELP from "../../assets/helpcenter.png";
 import { createComment } from "../../api";
 import { logout } from "../../slices/authSlice";
 import { useLogoutMutation } from "../../slices/usersApiSlice";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 const Sidebar = () => {
   const [showModal, setShowModal] = useState(false);
+
+  const { userInfo } = useSelector((state) => state.auth);
+
   const [commentData, setCommentData] = useState({
-    user: "Roukaya chelly",
+    user: userInfo.name,
     comment: null,
   });
   const [commentSent, setCommentSent] = useState(false);
