@@ -27,10 +27,11 @@ const getConjugaison = async (req, res, next) => {
 const createConjugaison = async (req, res, next) => {
   const { lang } = req.params;
   if (!lang) return next(new ErrorResponse("Please provide language", 400));
-
+ 
   try {
     let conjugaison;
     if (lang === "en") {
+    
       const newconjugaison = new Conjugaison_en({ ...req.body });
       conjugaison = await newconjugaison.save();
       await Notfound.findOneAndDelete(
@@ -251,7 +252,7 @@ const getConjugaisonByContext = async (req, res, next) => {
   console.log(context, temps);
 
   if (!context) return next(new ErrorResponse("Please provide a context", 400));
-
+  if (!temps) temps = [ 'présent' ];
   try {
     let conjugaison;
     if (lang === "en") {
@@ -280,13 +281,13 @@ const getConjugaisonByContext = async (req, res, next) => {
       });
     } else {
       const ntfnd = await Notfound.find({
-        context,
+        context: context.toLower(),
         language: lang,
         type: "conjugaison",
       });
       if (Array.isArray(ntfnd) && ntfnd.length === 0) {
         const notfounditem = new Notfound({
-          context,
+          context: context.toLower(),
           language: lang,
           type: "conjugaison",
         });
@@ -360,7 +361,7 @@ const getConjugaisonByContext = async (req, res, next) => {
   }
 };
 
-const getConjugaisonNoSearch = async (req, res, next) => {
+ const getConjugaisonNoSearch = async (req, res, next) => {
   const { pagenumber, perpage, lang } = req.params;
 
   try {
@@ -499,6 +500,8 @@ const getConjugaisonSearch = async (req, res, next) => {
 module.exports = {
   getConjugaisonByContext,
   getConjugaison,
+  getConjugaisonNoSearch,
+  getConjugaisonSearch,
   deleteConjugaison,
   createConjugaison,
   updateConjugaison,

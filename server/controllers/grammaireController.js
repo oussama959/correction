@@ -493,4 +493,6 @@ module.exports = {
   deleteGrammaire,
   createGrammaire,
   updateGrammaire,
+  getGrammaireNoSearch,
+  getGrammaireSearch
 };

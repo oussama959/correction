@@ -31,7 +31,7 @@ const DashboardSupport = () => {
                     <td>{comment.user}</td>
                     <td>{comment.comment}</td>
                     <td>{formatDate(comment.createdAt)}</td>
-                    <td>{comment.isProcessed ? "Traitée" : "Non traitée"}</td>
+                    <td>{comment.isProcessed ? "Traitée" : "Non traitée"}</td> 
                   </tr>
                 ))}
               </tbody>

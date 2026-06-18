@@ -25,7 +25,7 @@ const Orthographe = () => {
           if (data.success) {
             setOrthographe(data.data);
             console.log(orthographe);
-          }
+          } 
         })
         .catch((error) => {
           console.log(error.message);

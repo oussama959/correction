@@ -12,8 +12,10 @@ import {
 import { AiFillDelete } from "react-icons/ai";
 
 const DashboardConjugaison = () => {
+  // État local pour stocker la langue sélectionnée
   const [lang, setLang] = useState("fr");
 
+  // État local pour stocker les données du formulaire
   const [formData, setFormData] = useState({
     context: "",
     temps: "présent",
@@ -28,8 +30,10 @@ const DashboardConjugaison = () => {
     lang: "fr",
   });
 
+  // Référence à la racine du composant
   const rootRef = useRef(null);
 
+  // Fonction de gestion du changement de formulaire
   const handleChange = (event) => {
     setFormData({
       ...formData,
@@ -37,9 +41,12 @@ const DashboardConjugaison = () => {
     });
   };
 
+ // État local pour afficher ou masquer la modal
   const [showModal, setShowModal] = useState(false);
+ // État local pour stocker le mode de la modal (ajout ou modification)
   const [modalMode, setModalMode] = useState(null);
-
+  
+  // Fonction pour vider le formulaire
   const clearForm = () => {
     setFormData({
       context: "",
@@ -56,6 +63,7 @@ const DashboardConjugaison = () => {
     });
   };
 
+  // Fonction pour basculer l'état de la modal et réinitialiser le formulaire si nécessaire
   const toggleModal = (mode) => {
     if (mode === "add" || mode === "edit") {
       setModalMode(mode);
@@ -79,26 +87,31 @@ const DashboardConjugaison = () => {
     }
     setShowModal(!showModal);
   };
-
+  
+    // Objet pour gérer les requêtes avec React Query
   const queryClient = useQueryClient();
+  // Requête pour obtenir la liste des conjugaisons
   const { data: Conjugaison } = useQuery("Conjugaison", getConjugaisonList);
 
+   // Mutation pour obtenir la liste des conjugaisons
   const getConjugaisonMutation = useMutation(getConjugaisonList, {
     onSuccess: () => {
       queryClient.invalidateQueries("Conjugaison");
     },
   });
-
+  // Mutation pour supprimer une conjugaison
   const deleteConjugaisonMutation = useMutation(deleteConjugaison, {
     onSuccess: () => {
       queryClient.invalidateQueries("Conjugaison");
     },
   });
+  // Mutation pour ajouter une conjugaison
   const createConjugaisonMutation = useMutation(createConjugaison, {
     onSuccess: () => {
       queryClient.invalidateQueries("Conjugaison");
     },
   });
+  // Mutation pour modifier une conjugaison
   const updateConjugaisonMutation = useMutation(updateConjugaison, {
     onSuccess: () => {
       queryClient.invalidateQueries("Conjugaison");
@@ -232,40 +245,46 @@ const ConjugaisonRows = ({
   ));
 };
 
+// Fonction React pour le formulaire modal de conjugaison
 const ConjugaisonModal = ({
-  showModal,
-  toggleModal,
-  handleChange,
-  formData,
-  rootRef,
-  createConjugaisonMutation,
-  updateConjugaisonMutation,
-  modalMode,
-  clearForm,
+  showModal, // État indiquant si le modal doit être affiché ou non
+  toggleModal, // Fonction pour basculer l'affichage du modal
+  handleChange, // Fonction pour gérer les changements de valeur des champs du formulaire
+  formData, // Données du formulaire
+  rootRef, // Référence à l'élément racine du formulaire modal
+  createConjugaisonMutation, // Mutation pour créer une nouvelle conjugaison
+  updateConjugaisonMutation, // Mutation pour mettre à jour une conjugaison existante
+  modalMode, // Mode du modal (ajout ou édition)
+  clearForm, // Fonction pour réinitialiser le formulaire
 }) => {
+  // Options de temps verbaux
   const tenseOption = {
-    present: ["présent"],
+    present: ["présent"], // Option pour le temps présent
     passe: [
-      "passé composé",
-      "imparfait",
-      "passé simple",
-      "plus-que-parfait",
-      "passé antérieur",
+      "passé composé", // Option pour le passé composé
+      "imparfait", // Option pour l'imparfait
+      "passé simple", // Option pour le passé simple
+      "plus-que-parfait", // Option pour le plus-que-parfait
+      "passé antérieur", // Option pour le passé antérieur
     ],
-    futur: ["futur simple", "futur antérieur"],
+    futur: ["futur simple", "futur antérieur"], // Option pour le futur simple et le futur antérieur
   };
 
+  // Fonction de gestion de la soumission du formulaire
   const handleSubmit = (event) => {
-    event.preventDefault();
+    event.preventDefault(); // Empêche le comportement par défaut du formulaire
 
-    console.log(formData);
+    console.log(formData); // Affiche les données du formulaire dans la console
+
+    // Vérifie le mode du modal pour décider quelle mutation exécuter
     if (modalMode === "add") {
-      createConjugaisonMutation.mutate({ formData });
+      createConjugaisonMutation.mutate({ formData }); // Exécute la mutation de création avec les données du formulaire
     } else if (modalMode === "edit") {
-      updateConjugaisonMutation.mutate({ formData, id: formData._id });
+      updateConjugaisonMutation.mutate({ formData, id: formData._id }); // Exécute la mutation de mise à jour avec les données du formulaire et l'identifiant de la conjugaison
     }
-    toggleModal();
-    clearForm();
+
+    toggleModal(); // Bascule l'état du modal pour le fermer
+    clearForm(); // Réinitialise les données du formulaire
   };
 
   return (

@@ -1,0 +1,49 @@
+[{
+  "_id": {
+    "$oid": "647793ddd2826892bdad28e8"
+  },
+  "context": "beautiful",
+  "TypeOrthographique": "adjective",
+  "Example": "She looked beautiful in her new dress.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64779412d2826892bdad2906"
+  },
+  "context": "strong",
+  "TypeOrthographique": "adjective",
+  "Example": "He is a strong athlete.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "6477942bd2826892bdad2915"
+  },
+  "context": "happy",
+  "TypeOrthographique": "adjective",
+  "Example": "They were happy to see each other.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "6477944ad2826892bdad2924"
+  },
+  "context": "intelligent",
+  "TypeOrthographique": "adjective",
+  "Example": "She is a highly intelligent student.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "6477948fd2826892bdad2933"
+  },
+  "context": "cold",
+  "TypeOrthographique": "adjective",
+  "Example": "The ice cream is cold and refreshing.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "647794afd2826892bdad2942"
+  },
+  "context": "well",
+  "TypeOrthographique": "adverb",
+  "Example": "She performed well in the competition.",
+  "__v": 0
+}]

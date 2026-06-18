@@ -10,12 +10,15 @@ import uk from "../../assets/uk.png";
 import germany from "../../assets/germany.png";
 import spain from "../../assets/spain.png";
 
-import { useTranslation } from "react-i18next";
-import { useSelector } from "react-redux";
+// Importation des hooks et des fonctions de bibliothèques tierces
+import { useTranslation } from "react-i18next"; // Hook pour la traduction de texte
+import { useSelector } from "react-redux"; // Hook pour accéder à l'état du magasin Redux
 
 const Top = () => {
+  // Initialisation du hook de traduction
   const { t, i18n } = useTranslation();
 
+  // Utilisation du sélecteur pour accéder aux informations de l'utilisateur depuis le magasin Redux
   const { userInfo } = useSelector((state) => state.auth);
 
   return (

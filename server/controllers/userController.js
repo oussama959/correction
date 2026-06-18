@@ -59,6 +59,38 @@ const registerUser = async (req, res) => {
   }
 };
 
+// @desc    Register a new user
+// @route   POST /api/users/register
+// @access  Public
+const  getUsers  = async (req, res, next) => {
+  const { pagenumber, perpage} = req.params;
+
+  try {
+    const itemsperpage = perpage || 20;
+    let total;
+     
+    total = await User.find().count();
+     
+    const pages = Math.ceil(total / itemsperpage);
+    const page = pagenumber || 1;
+    const startfrom = (page - 1) * itemsperpage;
+ 
+      data = await User.find()
+        .sort({ _id: -1 })
+        .skip(startfrom)
+        .limit(itemsperpage);
+    
+
+    return res.status(200).json({
+      success: true,
+      data,
+      pages,
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
 // @desc    Logout user / clear cookie
 // @route   POST /api/users/logout
 // @access  Public
@@ -74,4 +106,5 @@ module.exports = {
   authUser,
   logoutUser,
   registerUser,
+  getUsers
 };

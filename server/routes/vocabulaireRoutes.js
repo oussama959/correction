@@ -19,7 +19,7 @@ router.delete("/:lang/:id", deleteVocabulaire);
 
 //TO USE
 router.post("/context/:lang", getVocabulaireByContext);
-// router.get("/nosearch/:lang/:perpage/:pagenumber", getVocabulaireNoSearch);
-// router.post("/search/:lang/:perpage/:pagenumber", getVocabulaireSearch);
+router.get("/nosearch/:lang/:perpage/:pagenumber", getVocabulaireNoSearch);
+router.post("/search/:lang/:perpage/:pagenumber", getVocabulaireSearch);
 
 module.exports = router;

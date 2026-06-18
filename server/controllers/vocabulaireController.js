@@ -489,4 +489,6 @@ module.exports = {
   deleteVocabulaire,
   updateVocabulaire,
   getVocabulaireByContext,
+  getVocabulaireNoSearch,
+  getVocabulaireSearch
 };

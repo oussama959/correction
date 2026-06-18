@@ -78,20 +78,20 @@ const Conjugaison = () => {
           <input type="text" name="context" onChange={handleChange} />
         </label>
         <label>
-          Langue :
+          {t("Langue")} :
           <select name="lang" onChange={handleChange}>
-            <option value="fr">Français</option>
-            <option value="en">Anglais</option>
-            <option value="ar">Arabe</option>
+            <option value="fr">{t("Français")}</option>
+            <option value="en">{t("Anglais")}</option>
+            <option value="ar">{t("Arabe")}</option>
             {/* Ajoutez d'autres options de langues si nécessaire */}
           </select>
         </label>
         <label>
-          Temps :
+          {t("Temps")} :
           <select onChange={handleTenseChange}>
-            <option value="present">Présent</option>
-            <option value="passe">Passé composé</option>
-            <option value="futur">Futur</option>
+            <option value="present">{t("Présent")}</option>
+            <option value="passe">{t("Passé")}{t("composé")}</option>
+            <option value="futur">{t("Futur")}</option>
           </select>
         </label>
         <div>
@@ -108,7 +108,7 @@ const Conjugaison = () => {
           ))}
         </div>
         <button className="btn" onClick={conjugateVerbe}>
-          Rechercher
+          {t("Rechercher")}
         </button>
       </div>
       {conjugationTable && (
@@ -116,13 +116,13 @@ const Conjugaison = () => {
           <table>
             <thead>
               <tr>
-                <th>Temps</th>
-                <th>Je</th>
-                <th>Tu</th>
-                <th>Il/Elle/On</th>
-                <th>Nous</th>
-                <th>Vous</th>
-                <th>Ils/Elles</th>
+                <th>{t("Temps")}</th>
+                <th>{t("Je")}</th>
+                <th>{t("Tu")}</th>
+                <th>{t("Il")}{t("Elle")}{t("On")}</th>
+                <th>{t("Nous")}</th>
+                <th>{t("Vous")}</th>
+                <th>{t("Ils")}{t("Elles")}</th>
               </tr>
             </thead>
             <tbody>

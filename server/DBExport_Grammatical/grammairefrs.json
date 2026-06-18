@@ -1,0 +1,57 @@
+[{
+  "_id": {
+    "$oid": "64755011f3c07f4cdc27a09a"
+  },
+  "context": "Qui",
+  "TypeGrammatical": "Pronom relatif",
+  "Example": "J'ai rencontré quelqu'un qui parle français.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64776a3fd2826892bdad24fd"
+  },
+  "context": "Quoi",
+  "TypeGrammatical": "Pronom interrogatif",
+  "Example": "Quoi de neuf ?",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64776a61d2826892bdad2514"
+  },
+  "context": "Quand",
+  "TypeGrammatical": "Adverbe de temps",
+  "Example": "Je vais au cinéma demain soir.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64776a7cd2826892bdad2523"
+  },
+  "context": "Cette",
+  "TypeGrammatical": "Déterminant",
+  "Example": "Cette fleur est magnifique.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64776a94d2826892bdad2532"
+  },
+  "context": "Lui",
+  "TypeGrammatical": "Pronom personnel",
+  "Example": "Je lui ai donné le livre.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64776aa8d2826892bdad2541"
+  },
+  "context": "Leur",
+  "TypeGrammatical": "Pronom personnel",
+  "Example": "Je leur ai parlé hier soir.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64776abcd2826892bdad2550"
+  },
+  "context": "Pour",
+  "TypeGrammatical": "Préposition",
+  "Example": "J'ai préparé un cadeau pour ma sœur.",
+  "__v": 0
+}]

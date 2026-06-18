@@ -67,7 +67,7 @@ export const getOrthographe = async (formData) => {
 
 export const correct = async (text) => {
   return axios
-    .post("https://detectapi.herokuapp.com/detect", { text })
+    .post("http://127.0.0.1:5000/detect", { text })
     .then((response) => {
       if (response.status === 200) {
         return response.data;
@@ -208,6 +208,54 @@ export const updateVocabulaire = async ({ formData, id }) => {
   );
   return response.data;
 };
+
+// Users API's
+
+export const getUsersList = async () => {
+  const response = await axios.get(`${API_URL}/users`);
+  return response.data.data;
+};
+
+export const getAllUsers = async () => {
+  const response = await axios.get(`${API_URL}/users/1/10`);
+  console.log(response);
+  return response.data.data;
+};
+
+export const deleteUser = async ({id }) => {
+  const response = await axios.delete(`${API_URL}/users/${id}`);
+  return response.data;
+};
+
+export const createUser = async ({ formData }) => {
+  const response = await axios.post(
+    `${API_URL}/users/${formData}`,
+    formData
+  );
+  return response.data;
+};
+
+export const updateUser = async ({ formData, id }) => {
+  const response = await axios.put(
+    `${API_URL}/users/${formData}/${id}  `,
+    formData
+  );
+  return response.data;
+};
+
+export const makeUserAdmin = async ({id }) => {
+  const response = await axios.delete(`${API_URL}/users/${id}`);
+  return response.data;
+};
+ 
+
+export const removeAdmin = async ({id }) => {
+  const response = await axios.delete(`${API_URL}/users/${id}`);
+  return response.data;
+};
+
+
+
 
 // Support API's
 

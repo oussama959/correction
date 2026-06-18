@@ -1,0 +1,55 @@
+[{
+  "_id": {
+    "$oid": "64775b1dd2826892bdad2468"
+  },
+  "name": "IMEN burassine",
+  "email": "bourassineimen5@gmail.com",
+  "password": "$2b$10$VnmPTL47Zu2Y.PVCC16kA.keqorjsUM9TPRHNKQuPXO8SiA/D7WCS",
+  "isAdmin": true,
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64776036d2826892bdad2486"
+  },
+  "name": "imen bourassine",
+  "email": "bourassine@isima.u-monastir.tn",
+  "password": "$2b$10$KlSnRaFOxAq7JvnscDHJD.oMHHMYO1TGF2lMIDsY61kB.42wYN25a",
+  "isAdmin": false,
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "6477781ad2826892bdad263d"
+  },
+  "name": "mohamed sami khiari",
+  "email": "mohamedsamikhiari@gmail.com",
+  "password": "$2b$10$30F0mCx9efPXpudDCpipmuPlyr3rRRLTIq5YhNyI9xjIfUREoZpMO",
+  "isAdmin": false,
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "6477bc36affb3d3ca4cfad7b"
+  },
+  "name": "foulena",
+  "email": "foulena@gmail.com",
+  "password": "$2b$10$kvHwoMyNcKJWyWC9YjGaU.XFOctBnbK4OHmfkPNjnQR8xCEXyrFoa",
+  "isAdmin": true,
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "6477bd3daffb3d3ca4cfad7f"
+  },
+  "name": "foulen fouleni",
+  "email": "foulen@gmail.com",
+  "password": "$2b$10$dhrnfWvBT7Wfl/qnZEJjDuugme6Fej4gvrt6eRuOPgGM4sNhosgB.",
+  "isAdmin": false,
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "6478c8ef3518abca39418e3f"
+  },
+  "name": "imen",
+  "email": "imen@gmail.com",
+  "password": "$2b$10$Y3fmtGQpg.ow7.MYfn8QtuCOD5FktJ5/aqWyzW7alKOlOqJQHNCD2",
+  "isAdmin": false,
+  "__v": 0
+}]

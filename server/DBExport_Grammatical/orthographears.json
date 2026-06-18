@@ -1,0 +1,33 @@
+[{
+  "_id": {
+    "$oid": "64779659d2826892bdad295a"
+  },
+  "context": "مدرسة",
+  "TypeOrthographique": "اسم عام",
+  "Example": "أحب أن أذهب إلى المدرسة كل يوم",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64779673d2826892bdad2969"
+  },
+  "context": "سعيد",
+  "TypeOrthographique": "صفة",
+  "Example": "أشعر بسعادة عند رؤيتك",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64779699d2826892bdad2978"
+  },
+  "context": "يعمل",
+  "TypeOrthographique": "فعل",
+  "Example": "هو يعمل في شركة كبيرة",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "647796b9d2826892bdad2987"
+  },
+  "context": "حلوة",
+  "TypeOrthographique": "صفة",
+  "Example": "هذه الحلوى لذيذة جدًا",
+  "__v": 0
+}]

@@ -1,0 +1,33 @@
+[{
+  "_id": {
+    "$oid": "647769a4d2826892bdad24b6"
+  },
+  "context": "like",
+  "TypeGrammatical": "Préposition",
+  "Example": "I like to play soccer.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "647769c9d2826892bdad24c5"
+  },
+  "context": "where",
+  "TypeGrammatical": "Adverbe",
+  "Example": "Where did you go yesterday?",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "647769e2d2826892bdad24d4"
+  },
+  "context": "why",
+  "TypeGrammatical": "Adverbe",
+  "Example": "Why are you late for the meeting?",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64776a07d2826892bdad24e3"
+  },
+  "context": "unless",
+  "TypeGrammatical": "Conjonction",
+  "Example": "I won't go unless you come with me.",
+  "__v": 0
+}]

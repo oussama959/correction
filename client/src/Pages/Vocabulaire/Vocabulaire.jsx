@@ -24,7 +24,7 @@ const Vocabulaire = () => {
           if (data.success) {
             setVocabulaire(data.data);
             console.log(vocabulaire);
-          }
+          } 
         })
         .catch((error) => {
           console.log(error.message);

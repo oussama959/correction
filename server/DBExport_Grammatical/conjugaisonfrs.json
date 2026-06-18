@@ -1,0 +1,522 @@
+[{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8b9"
+  },
+  "context": "aimer",
+  "temps": "présent",
+  "je": "aime",
+  "tu": "aimes",
+  "il": "aime",
+  "elle": "aime",
+  "nous": "aimons",
+  "vous": "aimez",
+  "ils": "aiment"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8ba"
+  },
+  "context": "aimer",
+  "temps": "futur simple",
+  "je": "aimerai",
+  "tu": "aimeras",
+  "il": "aimera",
+  "elle": "aimera",
+  "nous": "aimerons",
+  "vous": "aimerez",
+  "ils": "aimeront"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8bb"
+  },
+  "context": "aimer",
+  "temps": "passé composé",
+  "je": "ai aimé",
+  "tu": "as aimé",
+  "il": "a aimé",
+  "elle": "a aimé",
+  "nous": "avons aimé",
+  "vous": "avez aimé",
+  "ils": "ont aimé"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8bc"
+  },
+  "context": "aimer",
+  "temps": "imparfait",
+  "je": "aimais",
+  "tu": "aimais",
+  "il": "aimait",
+  "elle": "aimait",
+  "nous": "aimions",
+  "vous": "aimiez",
+  "ils": "aimaient"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8bd"
+  },
+  "context": "aimer",
+  "temps": "passé simple",
+  "je": "aimai",
+  "tu": "aimas",
+  "il": "aima",
+  "elle": "aima",
+  "nous": "aimâmes",
+  "vous": "aimâtes",
+  "ils": "aimèrent"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8be"
+  },
+  "context": "aimer",
+  "temps": "plus-que-parfait",
+  "je": "avais aimé",
+  "tu": "avais aimé",
+  "il": "avait aimé",
+  "elle": "avait aimé",
+  "nous": "avions aimé",
+  "vous": "aviez aimé",
+  "ils": "avaient aimé"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8bf"
+  },
+  "context": "aimer",
+  "temps": "passé antérieur",
+  "je": "eus aimé",
+  "tu": "eus aimé",
+  "il": "eut aimé",
+  "elle": "eut aimé",
+  "nous": "eûmes aimé",
+  "vous": "eûtes aimé",
+  "ils": "eurent aimé"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8c0"
+  },
+  "context": "aimer",
+  "temps": "futur antérieur",
+  "je": "aurai aimé",
+  "tu": "auras aimé",
+  "il": "aura aimé",
+  "elle": "aura aimé",
+  "nous": "aurons aimé",
+  "vous": "aurez aimé",
+  "ils": "auront aimé"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8c1"
+  },
+  "context": "ajouter",
+  "temps": "présent",
+  "je": "ajoute",
+  "tu": "ajoutes",
+  "il": "ajoute",
+  "elle": "ajoute",
+  "nous": "ajoutons",
+  "vous": "ajoutez",
+  "ils": "ajoutent"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8c2"
+  },
+  "context": "ajouter",
+  "temps": "futur simple",
+  "je": "ajouterai",
+  "tu": "ajouteras",
+  "il": "ajoutera",
+  "elle": "ajoutera",
+  "nous": "ajouterons",
+  "vous": "ajouterez",
+  "ils": "ajouteront"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8c3"
+  },
+  "context": "ajouter",
+  "temps": "passé composé",
+  "je": "ai ajouté",
+  "tu": "as ajouté",
+  "il": "a ajouté",
+  "elle": "a ajouté",
+  "nous": "avons ajouté",
+  "vous": "avez ajouté",
+  "ils": "ont ajouté"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8c4"
+  },
+  "context": "ajouter",
+  "temps": "imparfait",
+  "je": "ajoutais",
+  "tu": "ajoutais",
+  "il": "ajoutait",
+  "elle": "ajoutait",
+  "nous": "ajoutions",
+  "vous": "ajoutiez",
+  "ils": "ajoutaient"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8c5"
+  },
+  "context": "ajouter",
+  "temps": "passé simple",
+  "je": "ajoutai",
+  "tu": "ajoutas",
+  "il": "ajouta",
+  "elle": "ajouta",
+  "nous": "ajoutâmes",
+  "vous": "ajoutâtes",
+  "ils": "ajoutèrent"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8c6"
+  },
+  "context": "ajouter",
+  "temps": "plus-que-parfait",
+  "je": "avais ajouté",
+  "tu": "avais ajouté",
+  "il": "avait ajouté",
+  "elle": "avait ajouté",
+  "nous": "avions ajouté",
+  "vous": "aviez ajouté",
+  "ils": "avaient ajouté"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8c7"
+  },
+  "context": "ajouter",
+  "temps": "passé antérieur",
+  "je": "eus ajouté",
+  "tu": "eus ajouté",
+  "il": "eut ajouté",
+  "elle": "eut ajouté",
+  "nous": "eûmes ajouté",
+  "vous": "eûtes ajouté",
+  "ils": "eurent ajouté"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8c8"
+  },
+  "context": "ajouter",
+  "temps": "futur antérieur",
+  "je": "aurai ajouté",
+  "tu": "auras ajouté",
+  "il": "aura ajouté",
+  "elle": "aura ajouté",
+  "nous": "aurons ajouté",
+  "vous": "aurez ajouté",
+  "ils": "auront ajouté"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8c9"
+  },
+  "context": "avoir",
+  "temps": "présent",
+  "je": "ai",
+  "tu": "as",
+  "il": "a",
+  "elle": "a",
+  "nous": "a",
+  "vous": "vous",
+  "ils": "ont"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8ca"
+  },
+  "context": "avoir",
+  "temps": "futur simple",
+  "je": "aurai",
+  "tu": "auras",
+  "il": "aura",
+  "elle": "aura",
+  "nous": "aurons",
+  "vous": "aurez",
+  "ils": "auront"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8cb"
+  },
+  "context": "avoir",
+  "temps": "passé composé",
+  "je": "ai eu",
+  "tu": "as eu",
+  "il": "a eu",
+  "elle": "a eu",
+  "nous": "avons eu",
+  "vous": "avez eu",
+  "ils": "ont eu"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8cc"
+  },
+  "context": "avoir",
+  "temps": "imparfait",
+  "je": "avais",
+  "tu": "avais",
+  "il": "avait",
+  "elle": "avait",
+  "nous": "avions",
+  "vous": "aviez",
+  "ils": "avaient"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8cd"
+  },
+  "context": "avoir",
+  "temps": "passé simple",
+  "je": "eus",
+  "tu": "eus",
+  "il": "eut",
+  "elle": "eut",
+  "nous": "eûmes",
+  "vous": "eûtes",
+  "ils": "eurent"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8ce"
+  },
+  "context": "avoir",
+  "temps": "plus-que-parfait",
+  "je": "avais eu",
+  "tu": "avais eu",
+  "il": "avait eu",
+  "elle": "avait eu",
+  "nous": "avions eu",
+  "vous": "aviez eu",
+  "ils": "avaient eu"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8cf"
+  },
+  "context": "avoir",
+  "temps": "passé antérieur",
+  "je": "eus eu",
+  "tu": "eus eu",
+  "il": "eut eu",
+  "elle": "eut eu",
+  "nous": "eûmes eu",
+  "vous": "eûtes eu",
+  "ils": "eurent eu"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8d0"
+  },
+  "context": "avoir",
+  "temps": "futur antérieur",
+  "je": "aurai eu",
+  "tu": "auras eu",
+  "il": "aura eu",
+  "elle": "aura eu",
+  "nous": "aurons eu",
+  "vous": "aurez eu",
+  "ils": "auront eu"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8d1"
+  },
+  "context": "être",
+  "temps": "présent",
+  "je": "suis",
+  "tu": "es",
+  "il": "est",
+  "elle": "est",
+  "nous": "sommes",
+  "vous": "êtes",
+  "ils": "sont"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8d2"
+  },
+  "context": "être",
+  "temps": "futur simple",
+  "je": "serai",
+  "tu": "seras",
+  "il": "sera",
+  "elle": "sera",
+  "nous": "serons",
+  "vous": "serez",
+  "ils": "seront"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8d3"
+  },
+  "context": "être",
+  "temps": "passé composé",
+  "je": "ai été",
+  "tu": "as été",
+  "il": "a été",
+  "elle": "a été",
+  "nous": "avons été",
+  "vous": "avez été",
+  "ils": "ont été"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8d4"
+  },
+  "context": "être",
+  "temps": "imparfait",
+  "je": "étais",
+  "tu": "étais",
+  "il": "était",
+  "elle": "était",
+  "nous": "étions",
+  "vous": "étiez",
+  "ils": "étaient"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8d5"
+  },
+  "context": "être",
+  "temps": "passé simple",
+  "je": "fus",
+  "tu": "fus",
+  "il": "fut",
+  "elle": "fut",
+  "nous": "fûmes",
+  "vous": "fûtes",
+  "ils": "furent"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8d6"
+  },
+  "context": "être",
+  "temps": "plus-que-parfait",
+  "je": "avais été",
+  "tu": "avais été",
+  "il": "avait été",
+  "elle": "avait été",
+  "nous": "avions été",
+  "vous": "aviez été",
+  "ils": "avaient été"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8d7"
+  },
+  "context": "être",
+  "temps": "passé antérieur",
+  "je": "fus été",
+  "tu": "fus été",
+  "il": "fut été",
+  "elle": "fut été",
+  "nous": "fûmes été",
+  "vous": "fûtes été",
+  "ils": "furent été"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8d8"
+  },
+  "context": "être",
+  "temps": "futur antérieur",
+  "je": "aurai été",
+  "tu": "auras été",
+  "il": "aura été",
+  "elle": "aura été",
+  "nous": "aurons été",
+  "vous": "aurez été",
+  "ils": "auront été"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8d9"
+  },
+  "context": "aller",
+  "temps": "présent",
+  "je": "vais",
+  "tu": "vas",
+  "il": "va",
+  "elle": "va",
+  "nous": "allons",
+  "vous": "allez",
+  "ils": "vont"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8da"
+  },
+  "context": "aller",
+  "temps": "futur simple",
+  "je": "irai",
+  "tu": "iras",
+  "il": "ira",
+  "elle": "ira",
+  "nous": "irons",
+  "vous": "irez",
+  "ils": "iront"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8db"
+  },
+  "context": "aller",
+  "temps": "passé composé",
+  "je": "suis allé(e)",
+  "tu": "es allé(e)",
+  "il": "est allé(e)",
+  "elle": "est allé(e)",
+  "nous": "sommes allé(e)s",
+  "vous": "êtes allé(e)(s)",
+  "ils": "sont allé(e)s"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8dc"
+  },
+  "context": "aller",
+  "temps": "imparfait",
+  "je": "allais",
+  "tu": "allais",
+  "il": "allait",
+  "elle": "allait",
+  "nous": "allions",
+  "vous": "alliez",
+  "ils": "allaient"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8dd"
+  },
+  "context": "aller",
+  "temps": "passé simple",
+  "je": "allai",
+  "tu": "allas",
+  "il": "alla",
+  "elle": "alla",
+  "nous": "allâmes",
+  "vous": "allâtes",
+  "ils": "allèrent"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8de"
+  },
+  "context": "aller",
+  "temps": "plus-que-parfait",
+  "je": "étais allé(e)",
+  "tu": "étais allé(e)",
+  "il": "était allé(e)",
+  "elle": "était allé(e)",
+  "nous": "étions allé(e)s",
+  "vous": "étiez allé(e)(s)",
+  "ils": "étaient allé(e)s"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8df"
+  },
+  "context": "aller",
+  "temps": "passé antérieur",
+  "je": "fus allé(e)",
+  "tu": "fus allé(e)",
+  "il": "fut allé(e)",
+  "elle": "fut allé(e)",
+  "nous": "fûmes allé(e)s",
+  "vous": "fûtes allé(e)(s)",
+  "ils": "furent allé(e)s"
+},{
+  "_id": {
+    "$oid": "6477704a93b2016ab4bbd8e0"
+  },
+  "context": "aller",
+  "temps": "futur antérieur",
+  "je": "serai allé(e)",
+  "tu": "seras allé(e)",
+  "il": "sera allé(e)",
+  "elle": "sera allé(e)",
+  "nous": "serons allé(e)s",
+  "vous": "serez allé(e)(s)",
+  "ils": "seront allés",
+  "elles": "seront allées"
+}]

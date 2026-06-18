@@ -1,0 +1,73 @@
+[{
+  "_id": {
+    "$oid": "64778f6c93b2016ab4bbd91b"
+  },
+  "context": "Love",
+  "Definition": "An intense feeling of deep affection.",
+  "Examples": "They are madly in love with each other.",
+  "Synonyme": "Affection / adoration  / passion"
+},{
+  "_id": {
+    "$oid": "64778f6c93b2016ab4bbd91c"
+  },
+  "context": "Happiness",
+  "Definition": "A state of satisfaction",
+  "Examples": "Her promotion brought her happiness.",
+  "Synonyme": "Joy  / bliss / delight"
+},{
+  "_id": {
+    "$oid": "64778f6c93b2016ab4bbd91d"
+  },
+  "context": "Dog",
+  "Definition": "A domesticated carnivorous mammal of the canine family.",
+  "Examples": "My dog loves to play fetch in the park.",
+  "Synonyme": "Canine / pup / hound"
+},{
+  "_id": {
+    "$oid": "64778f6c93b2016ab4bbd91e"
+  },
+  "context": "Sleep",
+  "Definition": "To be in a state of rest during the night.",
+  "Examples": "I'm tired I need to sleep.",
+  "Synonyme": "Rest / slumber / nap"
+},{
+  "_id": {
+    "$oid": "64778f6c93b2016ab4bbd91f"
+  },
+  "context": "School",
+  "Definition": "An institution where education is provided.",
+  "Examples": "My daughter goes to school every day.",
+  "Synonyme": "Educational institution / college / academy"
+},{
+  "_id": {
+    "$oid": "64778f6c93b2016ab4bbd920"
+  },
+  "context": "Flower",
+  "Definition": "The reproductive structure of flowering plants.",
+  "Examples": "She received a beautiful bouquet of flowers.",
+  "Synonyme": "Plant / blossom / bloom"
+},{
+  "_id": {
+    "$oid": "64778f6c93b2016ab4bbd921"
+  },
+  "context": "Cake",
+  "Definition": "A sweet baked dessert.",
+  "Examples": "I baked a delicious chocolate cake.",
+  "Synonyme": "Pastry / dessert / confection"
+},{
+  "_id": {
+    "$oid": "64778f6c93b2016ab4bbd922"
+  },
+  "context": "Happy",
+  "Definition": "Feeling or showing pleasure or contentment.",
+  "Examples": "I am happy to spend time with my family.",
+  "Synonyme": "Joyful / delighted / pleased"
+},{
+  "_id": {
+    "$oid": "64778f6c93b2016ab4bbd923"
+  },
+  "context": "Island",
+  "Definition": "A piece of land surrounded by water.",
+  "Examples": "We visited a beautiful island during our vacation.",
+  "Synonyme": "Archipelago / atoll / isle"
+}]

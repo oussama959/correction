@@ -1,0 +1,137 @@
+[{
+  "_id": {
+    "$oid": "64778c44d2826892bdad26fd"
+  },
+  "context": "Été",
+  "TypeOrthographique": "Singulier avec accent",
+  "Example": "L'été est une saison chaude.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64778c64d2826892bdad270c"
+  },
+  "context": "À",
+  "TypeOrthographique": "Singulier avec accent",
+  "Example": "Je vais à la plage.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64778c7ad2826892bdad271b"
+  },
+  "context": "Où",
+  "TypeOrthographique": "Singulier avec accent",
+  "Example": "Où est la bibliothèque ?",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64778c97d2826892bdad272a"
+  },
+  "context": "Homonymes",
+  "TypeOrthographique": "Pluriel de homophone",
+  "Example": "Il a mangé une pomme",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64778cbfd2826892bdad2739"
+  },
+  "context": "Partir",
+  "TypeOrthographique": "Verbe du troisième groupe",
+  "Example": "Nous partons(Partir) en vacances demain.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64778cdbd2826892bdad2748"
+  },
+  "context": "Boulangère",
+  "TypeOrthographique": "Féminin",
+  "Example": "La boulangère vend des croissants.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64778cefd2826892bdad2757"
+  },
+  "context": "Boulanger",
+  "TypeOrthographique": "Masculin",
+  "Example": "Le boulanger prépare du pain.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64778d10d2826892bdad2766"
+  },
+  "context": "Acteur",
+  "TypeOrthographique": "Masculin",
+  "Example": "L'acteur joue dans le film.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64778d23d2826892bdad2775"
+  },
+  "context": "Actrice",
+  "TypeOrthographique": "Féminin",
+  "Example": "L'actrice a remporté un prix.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64778d3cd2826892bdad2785"
+  },
+  "context": "Chien",
+  "TypeOrthographique": "Masculin",
+  "Example": "Le chien court dans le parc.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64778d49d2826892bdad278d"
+  },
+  "context": "Chienne",
+  "TypeOrthographique": "Féminin",
+  "Example": "La chienne aboie fort.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64778d63d2826892bdad279c"
+  },
+  "context": "Petit",
+  "TypeOrthographique": "Adjectif masculin",
+  "Example": "Le petit garçon est adorable.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64778d7dd2826892bdad27ab"
+  },
+  "context": "Petite",
+  "TypeOrthographique": "Adjectif féminin",
+  "Example": "La petite fille danse.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64778d97d2826892bdad27ba"
+  },
+  "context": "Bon",
+  "TypeOrthographique": "Adjectif masculin",
+  "Example": "C'est un bon film.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64778da8d2826892bdad27c9"
+  },
+  "context": "Bonne",
+  "TypeOrthographique": "Adjectif féminin",
+  "Example": "C'est une bonne idée.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64778dc3d2826892bdad27d8"
+  },
+  "context": "Docteur",
+  "TypeOrthographique": "Masculin",
+  "Example": "Le docteur examine le patient.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64778dd7d2826892bdad27e7"
+  },
+  "context": "Doctoresse",
+  "TypeOrthographique": "Féminin",
+  "Example": "La doctoresse soigne ses patients.",
+  "__v": 0
+}]

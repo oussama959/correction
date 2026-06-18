@@ -491,4 +491,6 @@ module.exports = {
   deleteOrthographe,
   createOrthographe,
   updateOrthographe,
+  getOrthographeNoSearch,
+  getOrthographeSearch
 };

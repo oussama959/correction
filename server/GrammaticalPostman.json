@@ -1,0 +1,375 @@
+{
+	"info": {
+		"_postman_id": "28562fda-d019-44a5-8e25-752f5893905e",
+		"name": "Grammatical",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "24698822"
+	},
+	"item": [
+		{
+			"name": "Vocabulaire",
+			"item": [
+				{
+					"name": "Vocabulaire",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"context\": \"Amour\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}vocabulaire/context/fr",
+							"host": [
+								"{{URL}}vocabulaire"
+							],
+							"path": [
+								"context",
+								"fr"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "IA",
+			"item": [
+				{
+					"name": "IA",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"text\": \"We arre excitted to présent ourr project \"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://detectapi.herokuapp.com/detect",
+							"protocol": "https",
+							"host": [
+								"detectapi",
+								"herokuapp",
+								"com"
+							],
+							"path": [
+								"detect"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Grammaire",
+			"item": [
+				{
+					"name": "recherche grammaire",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"context\": \"Qui\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}grammaire/context/fr",
+							"host": [
+								"{{URL}}grammaire"
+							],
+							"path": [
+								"context",
+								"fr"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Conjugaison",
+			"item": [
+				{
+					"name": "recherche conjugaison",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"context\": \"avoir\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}conjugaison/context/fr",
+							"host": [
+								"{{URL}}conjugaison"
+							],
+							"path": [
+								"context",
+								"fr"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get conjugaison",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}api/conjugaison",
+							"host": [
+								"{{URL}}api"
+							],
+							"path": [
+								"conjugaison"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Orthographe",
+			"item": [
+				{
+					"name": "recherche orthographe",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"context\": \"Docteur\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}orthographe/context/fr",
+							"host": [
+								"{{URL}}orthographe"
+							],
+							"path": [
+								"context",
+								"fr"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "NotFound",
+			"item": [
+				{
+					"name": "list not found",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}api/notfound",
+							"host": [
+								"{{URL}}api"
+							],
+							"path": [
+								"notfound"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Comment",
+			"item": [
+				{
+					"name": "commentaire admin",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{URL}}support/comments",
+							"host": [
+								"{{URL}}support"
+							],
+							"path": [
+								"comments"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "commentaire user",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "test",
+							"options": {
+								"raw": {
+									"language": "text"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}support/comments",
+							"host": [
+								"{{URL}}support"
+							],
+							"path": [
+								"comments"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "users",
+			"item": [
+				{
+					"name": "signin",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"votre_nom\",\r\n  \"email\": \"email\",\r\n  \"password\": \"votre_mot_de_passe\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}users/register",
+							"host": [
+								"{{URL}}users"
+							],
+							"path": [
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"votre_email\",\r\n  \"password\": \"votre_mot_de_passe\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}api/users/auth",
+							"host": [
+								"{{URL}}api"
+							],
+							"path": [
+								"users",
+								"auth"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "URL",
+			"value": "http://localhost:4000/api/",
+			"type": "string"
+		}
+	]
+}

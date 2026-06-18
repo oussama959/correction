@@ -19,7 +19,7 @@ router.delete("/:lang/:id", deleteGrammaire);
 
 //TO USE
 router.post("/context/:lang", getGrammaireByContext);
-// router.get("/nosearch/:lang/:perpage/:pagenumber", getGrammaireNoSearch);
-// router.post("/search/:lang/:perpage/:pagenumber", getGrammaireSearch);
+router.get("/nosearch/:lang/:perpage/:pagenumber", getGrammaireNoSearch);
+router.post("/search/:lang/:perpage/:pagenumber", getGrammaireSearch);
 
 module.exports = router;

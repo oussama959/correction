@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "react-query";
 import { deleteNotFound, getNotFound } from "../../api";
 import { AiFillDelete, AiFillPlusCircle } from "react-icons/ai";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const NotFound = () => {
   const navigate = useNavigate();
@@ -35,19 +36,21 @@ const NotFound = () => {
     }
   };
 
+  const { t } = useTranslation();
+
   return (
     <div className="conjugaison-container">
       <div>
-        <h1>Not Found List</h1>
+        <h1>{t("Not")}{t("Found")}{t("List")} </h1>
         {notFound && (
           <div>
             <table>
               <thead>
                 <tr>
-                  <th>Context</th>
-                  <th>Language</th>
-                  <th>Type</th>
-                  <th>Action</th>
+                  <th>{t("Context")}</th>
+                  <th>{t("Language")}</th>
+                  <th>{t("Type")}</th>
+                  <th>{t("Action")}</th>
                 </tr>
               </thead>
               <tbody>

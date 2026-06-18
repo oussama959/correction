@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "./grammaire.css";
 import { getGrammaire } from "../../api";
+import { useTranslation } from "react-i18next";
 
 const Grammaire = () => {
   const [formData, setFormData] = useState({
@@ -9,6 +10,7 @@ const Grammaire = () => {
   });
 
   const [grammaire, setGrammaire] = useState(null);
+  const [errorMessage, setErrorMessage] = useState(null); 
 
   const handleChange = (event) => {
     setFormData({ ...formData, [event.target.name]: event.target.value });
@@ -18,6 +20,8 @@ const Grammaire = () => {
   const handleSubmit = (event) => {
     event.preventDefault();
     setGrammaire(null);
+    setErrorMessage(null); // Réinitialiser le message d'erreur
+
     if (formData.context && formData.lang) {
       getGrammaire(formData)
         .then((data) => {
@@ -25,10 +29,13 @@ const Grammaire = () => {
           if (data.success) {
             setGrammaire(data.data);
             console.log(grammaire);
-          }
+          } 
         })
         .catch((error) => {
           console.log(error.message);
+          setErrorMessage(
+            `La grammaire pour le mot "${formData.context}" n'a pas été trouvée.`
+          ); // Afficher le message d'erreur
         });
     }
   };
@@ -39,14 +46,15 @@ const Grammaire = () => {
       mot.toLowerCase().includes(context.toLowerCase())
     );
   };
+  const { t } = useTranslation();
 
   return (
     <div className="grammaire-container">
       <div>
-        <h1>Grammaire</h1>
+        <h1>{t("Grammaire")}</h1>
         <form onSubmit={handleSubmit}>
           <div>
-            <label>Mot :</label>
+            <label>{t("Mot")} :</label>
             <input
               type="text"
               name="context"
@@ -55,23 +63,25 @@ const Grammaire = () => {
             />
           </div>
           <div>
-            <label>Langue :</label>
+            <label>{t("Langue")} :</label>
             <select name="lang" onChange={handleChange}>
-              <option value="fr">Français</option>
-              <option value="en">Anglais</option>
+              <option value="fr">{t("Français")}</option>
+              <option value="en">{t("Anglais")}</option>
+              <option value="ar">{t("Arabe")}</option>
               {/* Ajoutez d'autres options de langues si nécessaire */}
             </select>
           </div>
-          <button type="submit">Rechercher</button>
+          <button type="submit">{t("Rechercher")}</button>
         </form>
+        {errorMessage && <p className="error-message">{errorMessage}</p>} 
         {grammaire && (
           <div className="Result">
             <div>
-              <label>Type grammatical :</label>
+              <label>{t("Type")}{t("grammatical")} :</label>
               <p>{grammaire.TypeGrammatical}</p>
             </div>
             <div>
-              <label>Exemple :</label>
+              <label>{t("Exemple")} :</label>
               <p
                 dangerouslySetInnerHTML={{
                   __html: grammaire.Example.replace(

@@ -18,29 +18,29 @@ const Listing = ({ isHidden }) => {
 
   const textareaRef = useRef(null);
 
-  const handleCorrection = () => {
-    setCorrection(null);
-    if (text) {
-      correct(text)
-        .then((data) => {
-          if (data) {
-            console.log(data);
-            setCorrection(data);
-            if (data.MisspelledWords.length > 0) {
-              let formattedText = text;
-              console.log(formattedText);
-              for (let i = 0; i < data.MisspelledWords.length; i++) {
-                formattedText = formattedText.replace(
+  const handleCorrection = () => { // Fonction de gestion de la correction du texte
+    setCorrection(null); // Réinitialise l'état "correction" à null
+    if (text) { // Vérifie si le champ de texte n'est pas vide
+      correct(text) // Appel de la fonction "correct" pour effectuer la correction du texte
+        .then((data) => { // Gestion de la réponse de la requête asynchrone
+          if (data) { // Vérifie si des données de correction sont renvoyées
+            console.log(data); // Affiche les données de correction dans la console
+            setCorrection(data); // Met à jour l'état "correction" avec les données de correction reçues
+            if (data.MisspelledWords.length > 0) { // Vérifie s'il y a des mots mal orthographiés dans les données de correction
+              let formattedText = text; // Copie le contenu du champ de texte dans une variable temporaire
+              console.log(formattedText); // Affiche le texte formaté dans la console
+              for (let i = 0; i < data.MisspelledWords.length; i++) { // Parcourt les mots mal orthographiés dans les données de correction
+                formattedText = formattedText.replace( // Remplace chaque mot mal orthographié par une version entourée de balises HTML
                   data.MisspelledWords[i],
-                  <span>${data.MisspelledWords[i]}</span>
+                  `<span>${data.MisspelledWords[i]}</span>`
                 );
               }
-              setFormatedText(formattedText);
+              setFormatedText(formattedText); // Met à jour l'état "formatedText" avec le texte formaté
             }
           }
         })
-        .catch((err) => {
-          console.log(err);
+        .catch((err) => { // Gestion des erreurs de la requête
+          console.log(err); // Affiche l'erreur dans la console
         });
     }
   };
@@ -76,6 +76,7 @@ const Listing = ({ isHidden }) => {
       return tenses.map((t) => t + " ");
     } else return tenses;
   };
+
 
   return (
     <header>
@@ -118,7 +119,7 @@ const Listing = ({ isHidden }) => {
         {correction && (
           <div className="Result">
             <div>
-              <label>Language :</label>
+              <label>{t("Language")} :</label>
               <p>{correction.maxLanguage}</p>
 
               <div className="my-6 w-[100%]">
@@ -131,7 +132,7 @@ const Listing = ({ isHidden }) => {
                   }}
                   className={`my-3 bg-gradient-to-r from-[#9e57dc] to-[#7b37b8] rounded-full font-semibold text-white flex items-center py-2 ps-6`}
                 >
-                  English {correction.language.en}%
+                  {t("English")} {correction.language.en}%
                 </div>
                 <div
                   style={{
@@ -142,7 +143,7 @@ const Listing = ({ isHidden }) => {
                   }}
                   className={`my-3 bg-gradient-to-r from-[#9e57dc] to-[#7b37b8] rounded-full font-semibold text-white flex items-center py-2 ps-6`}
                 >
-                  Frensh {correction.language.fr}%
+                  {t("Frensh")} {correction.language.fr}%
                 </div>
                 <div
                   style={{
@@ -153,29 +154,42 @@ const Listing = ({ isHidden }) => {
                   }}
                   className={`my-3 bg-gradient-to-r from-[#9e57dc] to-[#7b37b8] rounded-full font-semibold text-white flex items-center py-2 ps-6`}
                 >
-                  Arabic {correction.language.ar}%
+                  {t("Arabic")} {correction.language.ar}%
                 </div>
               </div>
             </div>
             <div>
               <label>Tense :</label>
               {correction.maxLanguage === "English" ? (
-                <p>The language of the text is {getTense(correction.tense)}</p>
+                <p>The tense of the text is {getTense(correction.tense)}</p>
               ) : correction.maxLanguage === "Français" ? (
-                <p>La langue du text est {getTense(correction.tense)}</p>
+                <p>Le temps du text est {getTense(correction.tense)}</p>
               ) : (
                 <p>لغة النص هي {getTense(correction.tense)}</p>
               )}
             </div>
             <div>
-              <label>Form :</label>
+            <label>{t("Form")} :</label>
               <p>{correction.form}</p>
             </div>
             <div>
-              <label>Correction :</label>
+              <label>{t("Element")} :</label>
+              <p>{correction.tagged_text}</p>
+            </div>
+            <div>
+              <label>{t("Misspelled")}{t("Words")}  :</label>
+              <p>{correction.MisspelledWords}</p>
+            </div>
+            <div>
+              <label>{t("Correction")} :</label>
               <p>{correction.corrected_text}</p>
             </div>
+            <div>
+              <label>{t("Suggestion")} :</label>
+              <p>{correction.suggestion_text}</p>
+            </div>
           </div>
+          
         )}
         {isCopied && <div className="message message-success">Texte copié</div>}
         {isDeleted && (

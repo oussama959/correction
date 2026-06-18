@@ -19,37 +19,38 @@ import { useLogoutMutation } from "../../slices/usersApiSlice";
 import { useDispatch, useSelector } from "react-redux";
 
 const Sidebar = () => {
-  const [showModal, setShowModal] = useState(false);
+  const [showModal, setShowModal] = useState(false); // État pour afficher ou masquer la boîte de dialogue modale
 
-  const { userInfo } = useSelector((state) => state.auth);
+  const { userInfo } = useSelector((state) => state.auth); // Récupère les informations de l'utilisateur à partir du store Redux
 
   const [commentData, setCommentData] = useState({
     user: userInfo.name,
     comment: null,
-  });
-  const [commentSent, setCommentSent] = useState(false);
+  }); // État pour stocker les données du commentaire
 
-  const { t } = useTranslation();
-  const isRTL = t.language === "ar";
+  const [commentSent, setCommentSent] = useState(false); // État pour indiquer si le commentaire a été envoyé avec succès
+
+  const { t } = useTranslation(); // Utilise le hook useTranslation pour obtenir les traductions
+  const isRTL = t.language === "ar"; // Vérifie si la langue actuelle est RTL (de droite à gauche)
 
   const handleOpenModal = () => {
-    setShowModal(true);
+    setShowModal(true); // Ouvre la boîte de dialogue modale
   };
 
   const handleCloseModal = () => {
-    setShowModal(false);
+    setShowModal(false); // Ferme la boîte de dialogue modale
   };
 
   const handleSubmitComment = (event) => {
-    event.preventDefault();
+    event.preventDefault(); // Empêche le rechargement de la page lors de la soumission du formulaire
     if (commentData.user && commentData.comment) {
       createComment(commentData)
         .then((data) => {
-          setCommentSent(true);
+          setCommentSent(true); // Définit l'état du commentaire envoyé à true
           setTimeout(() => {
             setCommentSent(false);
-            setCommentData({ ...commentData, comment: null });
-            setShowModal(false);
+            setCommentData({ ...commentData, comment: null }); // Réinitialise les données du commentaire
+            setShowModal(false); // Ferme la boîte de dialogue modale après 3 secondes
           }, 3000);
         })
         .catch((error) => {
@@ -64,7 +65,7 @@ const Sidebar = () => {
   };
 
   const handleChange = (event) => {
-    setCommentData({ ...commentData, [event.target.name]: event.target.value });
+    setCommentData({ ...commentData, [event.target.name]: event.target.value }); // Met à jour les données du commentaire lorsqu'un changement est effectué dans le champ de saisie
   };
 
   const dispatch = useDispatch();
@@ -76,7 +77,7 @@ const Sidebar = () => {
     try {
       await logoutApiCall().unwrap();
       dispatch(logout());
-      navigate("/login");
+      navigate("/login"); // Déconnecte l'utilisateur, redirige vers la page de connexion
     } catch (err) {
       console.log(err);
     }
@@ -92,6 +93,7 @@ const Sidebar = () => {
       <div className="menuDiv">
         <h3 className="divTitle">{t("QuickMenu")}</h3>
         <ul className="menuLists grid">
+          {/* Liens vers différentes parties de l'application */}
           <li className="listItem">
             <Link to="/" className="menuLink flex">
               <MdOutlineTextIncrease className="icon" />
@@ -132,6 +134,7 @@ const Sidebar = () => {
       <div className="menuDiv">
         <h3 className="divTitle">{t("Settings")}</h3>
         <ul className="menuLists grid">
+          {/* Liens vers les paramètres de l'application */}
           <li className="listItem">
             <Link to="/aboutus" className="menuLink flex">
               <FaInfoCircle className="icon" />
@@ -156,6 +159,7 @@ const Sidebar = () => {
       </div>
 
       <div className="sideBarCard">
+        {/* Section d'aide avec une boîte de dialogue modale */}
         <BsQuestionCircle className="icon" />
         <div className="cardContent">
           <div className="circle1"></div>

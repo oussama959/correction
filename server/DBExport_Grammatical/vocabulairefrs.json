@@ -1,0 +1,64 @@
+[{
+  "_id": {
+    "$oid": "64778a3dd2826892bdad267d"
+  },
+  "context": "Amour",
+  "Definition": "Sentiment d'affection profonde envers quelqu'un ou quelque chose.",
+  "Synonyme": "Affection, tendresse, passion",
+  "Examples": "L'amour entre eux est évident.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64778a65d2826892bdad268e"
+  },
+  "context": "Bonheur",
+  "Definition": "État de satisfaction, de contentement et de bien-être.",
+  "Synonyme": "Joie, félicité, béatitude",
+  "Examples": "Son mariage lui a apporté le bonheur qu'elle recherchait.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64778a8fd2826892bdad26a0"
+  },
+  "context": "Chien",
+  "Definition": "Animal domestique de la famille des canidés",
+  "Synonyme": "Canidé, toutou, clebs",
+  "Examples": "Mon chien aime se promener au parc.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64778ab6d2826892bdad26b2"
+  },
+  "context": "Heureux",
+  "Definition": "Qui ressent du bonheur, de la satisfaction.",
+  "Synonyme": "Joyeux, comblé, ravi",
+  "Examples": "Je suis heureux d'être avec ma famille.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64778aead2826892bdad26c4"
+  },
+  "context": "Nature",
+  "Definition": "Ensemble des éléments constitutifs de l'univers.",
+  "Synonyme": "Environnement, monde naturel, cosmos",
+  "Examples": "J'aime me promener dans la nature.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "64778b1dd2826892bdad26d9"
+  },
+  "context": "Love",
+  "Definition": "An intense feeling of deep affection.",
+  "Synonyme": "Affection, adoration, passion",
+  "Examples": "They are madly in love with each other.",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "6477bbb6affb3d3ca4cfad69"
+  },
+  "context": "hope",
+  "Definition": "An intense feeling of deep affection.",
+  "Synonyme": "hope",
+  "Examples": "hope is",
+  "__v": 0
+}]

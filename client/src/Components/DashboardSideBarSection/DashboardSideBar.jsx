@@ -10,13 +10,14 @@ import { FaInfoCircle } from "react-icons/fa";
 import { MdModeNight } from "react-icons/md";
 import { FiLogOut } from "react-icons/fi";
 import { CgSearchFound } from "react-icons/cg";
+import { MdVerifiedUser } from "react-icons/md";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { useLogoutMutation } from "../../slices/usersApiSlice";
 import { logout } from "../../slices/authSlice";
 
 const DashboardSidebar = () => {
-  const { t } = useTranslation();
+ 
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -33,8 +34,10 @@ const DashboardSidebar = () => {
     }
   };
 
+  const { t } = useTranslation();
+
   return (
-    <div className={`sideBar grid`}>
+    <div className={`sideBar grid`} >
       <div className="logoDiv flex">
         <img src={LOGO} alt="Logo" />
         <h2>Grammatical.</h2>
@@ -43,10 +46,18 @@ const DashboardSidebar = () => {
       <div className="menuDiv">
         <h3 className="divTitle">{t("QuickMenu")}</h3>
         <ul className="menuLists grid">
+
+        <li className="listItem">
+            <Link to="/dashboard/useradmin" className="menuLink flex">
+              <MdVerifiedUser className="icon" />
+              <span className="smalltext">{t("Verification")}</span>
+            </Link>
+          </li>
+
           <li className="listItem">
             <Link to="/dashboard/notfound" className="menuLink flex">
               <CgSearchFound className="icon" />
-              <span className="smalltext">{t("Not Found")}</span>
+              <span className="smalltext">{t("Not")}{t("Found")}</span>
             </Link>
           </li>
 
@@ -77,6 +88,14 @@ const DashboardSidebar = () => {
               <span className="smalltext">{t("Orthographe")}</span>
             </Link>
           </li>
+
+          <li className="listItem">
+            <Link to="/dashboard/UserAdmin" className="menuLink flex">
+              <BsTextIndentLeft className="icon" />
+              <span className="smalltext">{t("users")}</span>
+            </Link>
+          </li>
+
         </ul>
       </div>
 
